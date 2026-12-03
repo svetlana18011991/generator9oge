@@ -34,7 +34,7 @@
           "answer": "85"
         }
       ],
-      "source": "Ширяева, блок 2, № 1",
+      "source": "Блок 2, № 1",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"32\" y1=\"85\" x2=\"150\" y2=\"20\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"20\" x2=\"275\" y2=\"85\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"275\" y1=\"85\" x2=\"150\" y2=\"150\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"150\" x2=\"32\" y2=\"85\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"136\" y=\"166\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"26\" y=\"76\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"156\" y=\"11\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"283\" y=\"101\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text></svg></div>"
     },
     {
@@ -64,7 +64,7 @@
           "answer": "22"
         }
       ],
-      "source": "Ширяева, блок 2, № 5",
+      "source": "Блок 2, № 5",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"28\" y1=\"94\" x2=\"150\" y2=\"29\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"29\" x2=\"273\" y2=\"94\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"273\" y1=\"94\" x2=\"150\" y2=\"159\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"159\" x2=\"28\" y2=\"94\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"28\" y1=\"94\" x2=\"273\" y2=\"94\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"29\" x2=\"150\" y2=\"159\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"14\" y=\"110\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"144\" y=\"20\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"279\" y=\"85\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"158\" y=\"175\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text></svg></div>"
     },
     {
@@ -94,7 +94,7 @@
           "answer": "37,5"
         }
       ],
-      "source": "Ширяева, блок 2, № 41",
+      "source": "Блок 2, № 41",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"30\" y1=\"139\" x2=\"91\" y2=\"40\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"40\" x2=\"275\" y2=\"40\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"275\" y1=\"40\" x2=\"214\" y2=\"139\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"214\" y1=\"139\" x2=\"30\" y2=\"139\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"275\" y1=\"40\" x2=\"60.5\" y2=\"89.5\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"16\" y=\"155\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"85\" y=\"31\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"281\" y=\"31\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"222\" y=\"155\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text><text x=\"64.5\" y=\"82.5\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">E</text><text x=\"52\" y=\"80\" font-family=\"Georgia, serif\" font-size=\"15\" fill=\"#111827\"></text></svg></div>"
     },
     {
@@ -124,7 +124,7 @@
           "answer": "120"
         }
       ],
-      "source": "Ширяева, блок 2, № 45",
+      "source": "Блок 2, № 45",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"30\" y1=\"139\" x2=\"91\" y2=\"40\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"40\" x2=\"275\" y2=\"40\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"275\" y1=\"40\" x2=\"214\" y2=\"139\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"214\" y1=\"139\" x2=\"30\" y2=\"139\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"275\" y1=\"40\" x2=\"60.5\" y2=\"89.5\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"16\" y=\"155\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"85\" y=\"31\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"281\" y=\"31\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"222\" y=\"155\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text><text x=\"64.5\" y=\"82.5\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">E</text></svg></div>"
     },
     {
@@ -154,7 +154,7 @@
           "answer": "56,25"
         }
       ],
-      "source": "Ширяева, блок 2, № 32",
+      "source": "Блок 2, № 32",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"66\" y1=\"140\" x2=\"66\" y2=\"40\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"66\" y1=\"40\" x2=\"166\" y2=\"40\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"166\" y1=\"40\" x2=\"166\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"166\" y1=\"140\" x2=\"66\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg></div>"
     },
     {
@@ -184,7 +184,7 @@
           "answer": "72"
         }
       ],
-      "source": "Ширяева, блок 2, № 28",
+      "source": "Блок 2, № 28",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"66\" y1=\"140\" x2=\"66\" y2=\"40\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"66\" y1=\"40\" x2=\"166\" y2=\"40\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"166\" y1=\"40\" x2=\"166\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"166\" y1=\"140\" x2=\"66\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg></div>"
     },
     {
@@ -214,7 +214,7 @@
           "answer": "109"
         }
       ],
-      "source": "Ширяева, блок 2, № 36",
+      "source": "Блок 2, № 36",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"66\" y1=\"140\" x2=\"66\" y2=\"40\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"66\" y1=\"40\" x2=\"166\" y2=\"40\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"166\" y1=\"40\" x2=\"166\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"166\" y1=\"140\" x2=\"66\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"99\" y1=\"72\" x2=\"143\" y2=\"72\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"143\" y1=\"72\" x2=\"143\" y2=\"120\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"143\" y1=\"120\" x2=\"99\" y2=\"120\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"99\" y1=\"120\" x2=\"99\" y2=\"72\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg></div>"
     },
     {
@@ -244,7 +244,7 @@
           "answer": "24,5"
         }
       ],
-      "source": "Ширяева, блок 2, № 70",
+      "source": "Блок 2, № 70",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"66\" y1=\"140\" x2=\"66\" y2=\"40\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"66\" y1=\"40\" x2=\"166\" y2=\"40\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"166\" y1=\"40\" x2=\"166\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"166\" y1=\"140\" x2=\"66\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"66\" y1=\"40\" x2=\"166\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg></div>"
     },
     {
@@ -274,7 +274,7 @@
           "answer": "420"
         }
       ],
-      "source": "Ширяева, блок 2, № 74",
+      "source": "Блок 2, № 74",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"46\" y1=\"140\" x2=\"46\" y2=\"42\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"46\" y1=\"42\" x2=\"260\" y2=\"42\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"42\" x2=\"260\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"140\" x2=\"46\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"46\" y1=\"42\" x2=\"260\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg></div>"
     },
     {
@@ -304,7 +304,7 @@
           "answer": "17"
         }
       ],
-      "source": "Ширяева, блок 2, № 66",
+      "source": "Блок 2, № 66",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"46\" y1=\"140\" x2=\"46\" y2=\"42\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"46\" y1=\"42\" x2=\"260\" y2=\"42\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"42\" x2=\"260\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"140\" x2=\"46\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"46\" y1=\"140\" x2=\"196\" y2=\"42\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"196\" y1=\"42\" x2=\"260\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"32\" y=\"156\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"40\" y=\"33\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"266\" y=\"33\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"268\" y=\"156\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text><text x=\"200\" y=\"35\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">E</text></svg></div>"
     },
     {
@@ -334,7 +334,7 @@
           "answer": "5"
         }
       ],
-      "source": "Ширяева, блок 2, № 49",
+      "source": "Блок 2, № 49",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"48\" y1=\"140\" x2=\"108\" y2=\"42\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"108\" y1=\"42\" x2=\"222\" y2=\"42\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"222\" y1=\"42\" x2=\"162\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"162\" y1=\"140\" x2=\"48\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg></div>"
     },
     {
@@ -364,7 +364,7 @@
           "answer": "32,5"
         }
       ],
-      "source": "Ширяева, блок 2, № 53",
+      "source": "Блок 2, № 53",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"28\" y1=\"94\" x2=\"150\" y2=\"29\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"29\" x2=\"273\" y2=\"94\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"273\" y1=\"94\" x2=\"150\" y2=\"159\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"159\" x2=\"28\" y2=\"94\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"28\" y1=\"94\" x2=\"273\" y2=\"94\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"29\" x2=\"150\" y2=\"159\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg></div>"
     },
     {
@@ -394,7 +394,7 @@
           "answer": "120"
         }
       ],
-      "source": "Ширяева, блок 2, № 57",
+      "source": "Блок 2, № 57",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"28\" y1=\"94\" x2=\"150\" y2=\"29\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"29\" x2=\"273\" y2=\"94\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"273\" y1=\"94\" x2=\"150\" y2=\"159\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"159\" x2=\"28\" y2=\"94\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"28\" y1=\"94\" x2=\"273\" y2=\"94\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"29\" x2=\"150\" y2=\"159\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"94\" x2=\"123.0\" y2=\"144.6\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"14\" y=\"110\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"144\" y=\"20\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"279\" y=\"85\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"158\" y=\"175\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text><text x=\"154\" y=\"87\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">O</text><text x=\"119.0\" y=\"160.6\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">H</text></svg></div>"
     },
     {
@@ -424,7 +424,7 @@
           "answer": "375"
         }
       ],
-      "source": "Ширяева, блок 2, № 78",
+      "source": "Блок 2, № 78",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"48\" y1=\"140\" x2=\"108\" y2=\"42\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"108\" y1=\"42\" x2=\"222\" y2=\"42\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"222\" y1=\"42\" x2=\"162\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"162\" y1=\"140\" x2=\"48\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"108\" y1=\"42\" x2=\"108\" y2=\"140\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M97 140 v-11 h11\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\"/><text x=\"34\" y=\"156\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"102\" y=\"33\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"228\" y=\"33\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"170\" y=\"156\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text><text x=\"104\" y=\"156\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">H</text></svg></div>"
     },
     {
@@ -454,7 +454,7 @@
           "answer": "120"
         }
       ],
-      "source": "Ширяева, блок 2, № 86",
+      "source": "Блок 2, № 86",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"28\" y1=\"94\" x2=\"150\" y2=\"29\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"29\" x2=\"273\" y2=\"94\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"273\" y1=\"94\" x2=\"150\" y2=\"159\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"159\" x2=\"28\" y2=\"94\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"150\" y1=\"29\" x2=\"150\" y2=\"159\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg></div>"
     },
     {
@@ -484,7 +484,7 @@
           "answer": "120"
         }
       ],
-      "source": "Ширяева, блок 2, № 9",
+      "source": "Блок 2, № 9",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"28\" y1=\"141\" x2=\"91\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"45\" x2=\"209\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"209\" y1=\"45\" x2=\"274\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"274\" y1=\"141\" x2=\"28\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"28\" y1=\"141\" x2=\"209\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"14\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"85\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"215\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"282\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text></svg></div>"
     },
     {
@@ -514,7 +514,7 @@
           "answer": "95"
         }
       ],
-      "source": "Ширяева, блок 2, № 11",
+      "source": "Блок 2, № 11",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"28\" y1=\"141\" x2=\"91\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"45\" x2=\"209\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"209\" y1=\"45\" x2=\"274\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"274\" y1=\"141\" x2=\"28\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"28\" y1=\"141\" x2=\"209\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"14\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"85\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"215\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"282\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text></svg></div>"
     },
     {
@@ -544,7 +544,7 @@
           "answer": "128"
         }
       ],
-      "source": "Ширяева, блок 2, № 15",
+      "source": "Блок 2, № 15",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"28\" y1=\"141\" x2=\"91\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"45\" x2=\"209\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"209\" y1=\"45\" x2=\"274\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"274\" y1=\"141\" x2=\"28\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"28\" y1=\"141\" x2=\"209\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"45\" x2=\"274\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"14\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"85\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"215\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"282\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text><text x=\"154\" y=\"86\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">F</text></svg></div>"
     },
     {
@@ -574,7 +574,7 @@
           "answer": "63"
         }
       ],
-      "source": "Ширяева, блок 2, № 19",
+      "source": "Блок 2, № 19",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"28\" y1=\"141\" x2=\"91\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"45\" x2=\"209\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"209\" y1=\"45\" x2=\"274\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"274\" y1=\"141\" x2=\"28\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"45\" x2=\"274\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"14\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"85\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"215\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"282\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text></svg></div>"
     },
     {
@@ -604,7 +604,7 @@
           "answer": "62"
         }
       ],
-      "source": "Ширяева, блок 2, № 23",
+      "source": "Блок 2, № 23",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"28\" y1=\"141\" x2=\"91\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"45\" x2=\"209\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"209\" y1=\"45\" x2=\"274\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"274\" y1=\"141\" x2=\"28\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"28\" y1=\"141\" x2=\"209\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"14\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"85\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"215\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"282\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text></svg></div>"
     },
     {
@@ -634,7 +634,7 @@
           "answer": "29"
         }
       ],
-      "source": "Ширяева, блок 2, № 98",
+      "source": "Блок 2, № 98",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"28\" y1=\"141\" x2=\"91\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"45\" x2=\"209\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"209\" y1=\"45\" x2=\"274\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"274\" y1=\"141\" x2=\"28\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"28\" y1=\"141\" x2=\"155\" y2=\"102\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"45\" x2=\"155\" y2=\"102\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"14\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"85\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"215\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"282\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text><text x=\"159\" y=\"95\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">F</text></svg></div>"
     },
     {
@@ -664,7 +664,7 @@
           "answer": "12"
         }
       ],
-      "source": "Ширяева, блок 2, № 122",
+      "source": "Блок 2, № 122",
       "svg_code": "<div style=\"width:100%;max-width:320px;margin:6px auto;\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 200\" role=\"img\" aria-label=\"Равнобедренная трапеция ABCD, средняя линия KM и высота CH\" style=\"display:block;width:100%;height:auto;overflow:visible\"><g fill=\"none\" stroke=\"#111827\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M40 160 L105 40 H215 L280 160 Z\"/><path d=\"M72.5 100 H247.5\"/><path d=\"M215 40 V160\" stroke-dasharray=\"5 4\"/><path d=\"M215 148 H227 V160\"/><path d=\"M80.5 73 L90.5 79 M229.5 79 L239.5 73\"/></g><g fill=\"#111827\" font-family=\"serif\" font-size=\"16\"><text x=\"24\" y=\"178\">A</text><text x=\"98\" y=\"28\">B</text><text x=\"215\" y=\"28\">C</text><text x=\"284\" y=\"178\">D</text><text x=\"50\" y=\"105\">K</text><text x=\"254\" y=\"105\">M</text><text x=\"208\" y=\"181\">H</text></g></svg></div>"
     },
     {
@@ -694,7 +694,7 @@
           "answer": "15"
         }
       ],
-      "source": "Ширяева, блок 2, № 110",
+      "source": "Блок 2, № 110",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"28\" y1=\"141\" x2=\"91\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"45\" x2=\"209\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"209\" y1=\"45\" x2=\"274\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"274\" y1=\"141\" x2=\"28\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"28\" y1=\"141\" x2=\"209\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"45\" x2=\"274\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"14\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"85\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"215\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"282\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text><text x=\"155\" y=\"88\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">O</text></svg></div>"
     },
     {
@@ -724,7 +724,7 @@
           "answer": "26"
         }
       ],
-      "source": "Ширяева, блок 2, № 62",
+      "source": "Блок 2, № 62",
       "svg_code": "<div style=\"width:100%;max-width:320px;margin:6px auto;\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 200\" role=\"img\" aria-label=\"Трапеция ABCD, высота BH и острый угол при боковой стороне AB\" style=\"display:block;width:100%;height:auto;overflow:visible\"><g fill=\"none\" stroke=\"#111827\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M35 160 L173.564 80 H240 L295 160 Z\"/><path d=\"M173.564 80 V160\" stroke-dasharray=\"5 4\"/><path d=\"M173.564 148 H185.564 V160\"/><path d=\"M65 160 A30 30 0 0 0 60.981 145\"/></g><g fill=\"#111827\" font-family=\"serif\" font-size=\"16\"><text x=\"19\" y=\"179\">A</text><text x=\"164\" y=\"67\">B</text><text x=\"238\" y=\"67\">C</text><text x=\"298\" y=\"179\">D</text><text x=\"167\" y=\"182\">H</text><text x=\"76\" y=\"151\">α</text><text x=\"184\" y=\"124\">h</text></g></svg></div>"
     },
     {
@@ -754,7 +754,7 @@
           "answer": "85"
         }
       ],
-      "source": "Ширяева, блок 2, № 82",
+      "source": "Блок 2, № 82",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"30\" y1=\"139\" x2=\"91\" y2=\"40\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"40\" x2=\"275\" y2=\"40\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"275\" y1=\"40\" x2=\"214\" y2=\"139\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"214\" y1=\"139\" x2=\"30\" y2=\"139\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"40\" x2=\"91\" y2=\"139\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"40\" x2=\"214\" y2=\"139\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M80 139 v-11 h11\" fill=\"none\" stroke=\"#111827\" stroke-width=\"1.8\"/><text x=\"16\" y=\"155\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"85\" y=\"31\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"281\" y=\"31\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"222\" y=\"155\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text><text x=\"87\" y=\"155\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">H</text></svg></div>"
     },
     {
@@ -784,7 +784,7 @@
           "answer": "96"
         }
       ],
-      "source": "Ширяева, блок 2, № 90",
+      "source": "Блок 2, № 90",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"28\" y1=\"141\" x2=\"91\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"45\" x2=\"209\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"209\" y1=\"45\" x2=\"274\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"274\" y1=\"141\" x2=\"28\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"14\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"85\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"215\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"282\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text></svg></div>"
     },
     {
@@ -814,7 +814,7 @@
           "answer": "90"
         }
       ],
-      "source": "Ширяева, блок 2, № 94",
+      "source": "Блок 2, № 94",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"28\" y1=\"141\" x2=\"91\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"45\" x2=\"209\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"209\" y1=\"45\" x2=\"274\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"274\" y1=\"141\" x2=\"28\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"45\" x2=\"274\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"14\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"85\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"215\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"282\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text></svg></div>"
     },
     {
@@ -844,7 +844,7 @@
           "answer": "180"
         }
       ],
-      "source": "Ширяева, блок 2, № 102",
+      "source": "Блок 2, № 102",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"27\" y1=\"141\" x2=\"87\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"87\" y1=\"45\" x2=\"212\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"212\" y1=\"45\" x2=\"277\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"277\" y1=\"141\" x2=\"27\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"13\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"81\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"218\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"285\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text></svg></div>"
     },
     {
@@ -874,7 +874,7 @@
           "answer": "24"
         }
       ],
-      "source": "Ширяева, блок 2, № 106",
+      "source": "Блок 2, № 106",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"28\" y1=\"141\" x2=\"91\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"45\" x2=\"209\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"209\" y1=\"45\" x2=\"274\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"274\" y1=\"141\" x2=\"28\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"28\" y1=\"141\" x2=\"209\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"14\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"85\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"215\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"282\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text></svg></div>"
     },
     {
@@ -904,7 +904,7 @@
           "answer": "300"
         }
       ],
-      "source": "Ширяева, блок 2, № 114",
+      "source": "Блок 2, № 114",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"27\" y1=\"141\" x2=\"87\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"87\" y1=\"45\" x2=\"212\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"212\" y1=\"45\" x2=\"277\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"277\" y1=\"141\" x2=\"27\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"87\" y1=\"45\" x2=\"277\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"13\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"81\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"218\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"285\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text></svg></div>"
     },
     {
@@ -934,7 +934,7 @@
           "answer": "315"
         }
       ],
-      "source": "Ширяева, блок 2, № 116",
+      "source": "Блок 2, № 116",
       "svg_code": "<div style=\"width:100%;max-width:310px;margin:5px auto\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"310\" height=\"185\" viewBox=\"0 0 310 185\" style=\"display:block;max-width:100%;overflow:visible\"><line x1=\"28\" y1=\"141\" x2=\"91\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"91\" y1=\"45\" x2=\"209\" y2=\"45\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"209\" y1=\"45\" x2=\"274\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><line x1=\"274\" y1=\"141\" x2=\"28\" y2=\"141\" stroke=\"#111827\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><text x=\"14\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">A</text><text x=\"85\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">B</text><text x=\"215\" y=\"36\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">C</text><text x=\"282\" y=\"157\" font-family=\"Georgia, serif\" font-size=\"16\" fill=\"#111827\">D</text></svg></div>"
     },
     {
@@ -964,7 +964,7 @@
           "answer": "42"
         }
       ],
-      "source": "Ширяева, блок 2, № 118",
+      "source": "Блок 2, № 118",
       "svg_code": "<div style=\"width:100%;max-width:320px;margin:6px auto;\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 200\" role=\"img\" aria-label=\"Прямоугольная трапеция ABCD, меньшее основание BC равно высоте AB; CH — вспомогательная высота\" style=\"display:block;width:100%;height:auto;overflow:visible\"><g fill=\"none\" stroke=\"#111827\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M40 160 V50 H150 L280 160 Z\"/><path d=\"M150 50 V160\" stroke-dasharray=\"5 4\"/><path d=\"M40 148 H52 V160 M40 62 H52 V50 M150 148 H162 V160\"/><path d=\"M34 105 H46 M95 44 V56\"/><path d=\"M250 160 A30 30 0 0 1 257.097 140.621\"/></g><g fill=\"#111827\" font-family=\"serif\" font-size=\"16\"><text x=\"24\" y=\"180\">A</text><text x=\"24\" y=\"43\">B</text><text x=\"149\" y=\"38\">C</text><text x=\"283\" y=\"180\">D</text><text x=\"143\" y=\"182\">H</text><text x=\"18\" y=\"112\">h</text><text x=\"91\" y=\"35\">h</text><text x=\"230\" y=\"150\">α</text></g></svg></div>"
     },
     {
@@ -994,7 +994,7 @@
           "answer": "32"
         }
       ],
-      "source": "Ширяева, блок 2, № 126",
+      "source": "Блок 2, № 126",
       "svg_code": "<div style=\"width:100%;max-width:320px;margin:6px auto;\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 200\" role=\"img\" aria-label=\"Трапеция ABCD, средняя линия MN; выделена трапеция BCNM\" style=\"display:block;width:100%;height:auto;overflow:visible\"><g fill=\"none\" stroke=\"#111827\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M90 40 H230 L260 102.5 H62.5 Z\" fill=\"#dbeafe\" stroke=\"none\"/><path d=\"M35 165 L90 40 H230 L290 165 Z\"/><path d=\"M62.5 102.5 H260\"/><path d=\"M43.75 131.55 L53.75 135.95 M71.25 69.05 L81.25 73.45 M238.5 72.0 L248.5 67.2 M241.5 78.25 L251.5 73.45 M268.5 134.5 L278.5 129.7 M271.5 140.75 L281.5 135.95\"/></g><g fill=\"#111827\" font-family=\"serif\" font-size=\"16\"><text x=\"18\" y=\"184\">A</text><text x=\"80\" y=\"27\">B</text><text x=\"230\" y=\"27\">C</text><text x=\"291\" y=\"184\">D</text><text x=\"42\" y=\"107\">M</text><text x=\"270\" y=\"107\">N</text></g></svg></div>"
     }
   ]
