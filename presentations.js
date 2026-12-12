@@ -318,6 +318,10 @@ function getPresentationDraftDiagramHtml(task) {
 // ==========================================
 // АВТОРСКИЙ СТИЛЬ 1 (Оранжевый неон)
 // ==========================================
+function presentationSlideTask(task) {
+    return task.trainerSlide ? {...task, ...task.trainerSlide} : task;
+}
+
 function generatePresentation1() {
     if (ogeLoadPresentationAssets(generatePresentation1)) return;
     let teacherName = document.getElementById('teacher-name').value.trim();
@@ -338,7 +342,7 @@ function generatePresentation1() {
     const panelTop = '15%';
     const panelBottom = '15%';
     
-    let taskSlides = window.currentGeneratedTasks.map((t, i) => `
+    let taskSlides = window.currentGeneratedTasks.map(presentationSlideTask).map((t, i) => `
         <div class="slide task-slide pres-bg-main">
             <div class="header-plate pres-bg-header" style="position: absolute; top: calc(15% - 107px); left: 70%; transform: translateX(-50%); width: calc(351px * 0.64); height: calc(220px * 0.64); background-position: center; background-size: 100% 100%; background-repeat: no-repeat; display: flex; justify-content: center; align-items: center; z-index: 30;">
                 <h3 style="font-family: 'Caveat', cursive; font-size: calc(39px * 0.64); color: #333; margin: 0; padding-bottom: 5px;">Задание ${i+1}</h3>
@@ -405,7 +409,7 @@ function generatePresentation2() {
 
     let topicsList = window.selectedBlockTitles.map(t => `<li style="margin-bottom: 10px;">${t}</li>`).join('');
     
-    let taskSlides = window.currentGeneratedTasks.map((t, i) => `
+    let taskSlides = window.currentGeneratedTasks.map(presentationSlideTask).map((t, i) => `
         <div class="slide task-slide pres-bg-main">
             <div class="header-plate" style="position: absolute; top: calc(15% - 107px); left: 70%; transform: translateX(-50%); width: calc(351px * 0.64); height: calc(220px * 0.64); background: url('${window.ASSETS_URL}f4.png') center/100% 100% no-repeat; display: flex; justify-content: center; align-items: center; z-index: 30;">
                 <h3 style="font-family: 'Caveat', cursive; font-size: calc(39px * 0.64); color: #333; margin: 0; padding-bottom: 5px;">Задание ${i+1}</h3>
@@ -472,7 +476,7 @@ function generatePresentation3() {
 
     let topicsList = window.selectedBlockTitles.map(t => `<li style="margin-bottom: 10px;">${t}</li>`).join('');
     
-    let taskSlides = window.currentGeneratedTasks.map((t, i) => `
+    let taskSlides = window.currentGeneratedTasks.map(presentationSlideTask).map((t, i) => `
         <div class="slide task-slide pres-bg-main">
             <div style="position: absolute; top: calc(15% - 55px); left: 70%; transform: translateX(-50%); z-index: 30;">
                 <h3 style="font-family: 'Caveat', cursive; font-size: 38px; color: #fff; text-shadow: 0 0 10px #9c27b0, 0 0 20px #9c27b0; margin: 0;">Задание ${i+1}</h3>
@@ -714,7 +718,7 @@ function generateCustomPresentationFromEditor() {
     const startBg = window.customPresentationEditorState.startBg || fallbackStart;
     const topicsList = (window.selectedBlockTitles || []).map(t => `<li style="margin-bottom: 10px;">${t}</li>`).join('');
     const authorLine = getCustomPresAuthorLine();
-    const taskSlides = tasks.map((t, i) => makeCustomPresentationTaskSlide(t, i, settings)).join('');
+    const taskSlides = tasks.map(presentationSlideTask).map((t, i) => makeCustomPresentationTaskSlide(t, i, settings)).join('');
     const hiddenTheories = buildPresentationHiddenData(tasks);
     generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorLine, topicsList, 'Презентация_Урока_Свой_стиль.html', startBg, fallbackMain, accentColor);
     const modal = document.getElementById('custom-pres-editor-modal');
@@ -1029,6 +1033,8 @@ function generateAndDownloadPresentationHTML(taskSlides, hiddenTheories, authorL
 
         /* ФИКС СЛАЙДОВ С КАРТИНКАМИ */
         .task-right-side { overflow: hidden !important; }
+        .task-slide .task-right-side .task-text:has(.oge-scenario-complete-prompt) { overflow-y:auto !important; }
+        .task-slide .oge-scenario-context > div { max-height:none !important; overflow:visible !important; }
         .task-right-side > div { min-height: 0 !important; height: 100% !important; justify-content: flex-start !important; overflow: hidden !important; }
         .svg-wrapper { flex: 1 1 auto !important; min-height: 0 !important; max-height: 54% !important; width: 100% !important; overflow: hidden !important; margin-bottom: 10px !important; }
         .svg-wrapper img, .svg-wrapper svg { max-width: 100% !important; max-height: 100% !important; width: auto !important; height: auto !important; object-fit: contain !important; display: block !important; margin: 0 auto !important; }
