@@ -4942,7 +4942,19 @@ body.auth-locked > *:not(#passwordGate) {
                         </div>`;
                 }
 
-                window.currentGeneratedTasks.push({ text: window.ogeKeepMathHTML(item.gameText !== undefined ? item.gameText : standaloneText), draftText: window.ogeKeepMathHTML(item.gameText !== undefined ? item.gameText : renderText), presentationText: window.ogeKeepMathHTML(item.presentationText !== undefined ? item.presentationText : (item.gameText !== undefined ? item.gameText : standaloneText)), presentationHasTable: Boolean(item.presentationHasTable), svg: item.gameSvg !== undefined ? item.gameSvg : standaloneSvg, task19Single: interactiveTaskNumber === 19 && !!item.task19Single, answer: String(item.answer), accepts: acceptedAnswers, theory: theoryHtml, showCorrectOnError: showCorrectOnError, instantCheck: instantCheck, taskNumber: Number(item.examNumber || item.__ogeScenarioMeta?.taskNumber || String(tid || '').replace(/\D/g, '')) || 0, scenarioGroupId: item.__ogeScenarioMeta?.groupId || '' });
+                const trainer = item.__ogeTrainerMeta;
+                let trainerSlide;
+                if (trainer && item.examNumber >= 1 && item.examNumber <= 5) {
+                    const {proto, themeId, commonText, commonImageHTML} = trainer;
+                    const common = proto.common || commonText || '';
+                    const title = window.ogePracticeDatabase?.[themeId]?.title || 'Тренажёр';
+                    const question = (proto.id ? '<b>Прототип ' + proto.id + '.</b> ' : '') + (proto.text || '');
+                    trainerSlide = {
+                        text: window.ogeKeepMathHTML(makeOgeScenarioGameStatement(title, {common}, null, item.examNumber, {text:question})),
+                        svg: proto.imageHTML || proto.svg_code || extractFirstDiagramHTML(common) || commonImageHTML || ''
+                    };
+                }
+                window.currentGeneratedTasks.push({ trainerSlide, text: window.ogeKeepMathHTML(item.gameText !== undefined ? item.gameText : standaloneText), draftText: window.ogeKeepMathHTML(item.gameText !== undefined ? item.gameText : renderText), presentationText: window.ogeKeepMathHTML(item.presentationText !== undefined ? item.presentationText : (item.gameText !== undefined ? item.gameText : standaloneText)), presentationHasTable: Boolean(item.presentationHasTable), svg: item.gameSvg !== undefined ? item.gameSvg : standaloneSvg, task19Single: interactiveTaskNumber === 19 && !!item.task19Single, answer: String(item.answer), accepts: acceptedAnswers, theory: theoryHtml, showCorrectOnError: showCorrectOnError, instantCheck: instantCheck, taskNumber: Number(item.examNumber || item.__ogeScenarioMeta?.taskNumber || String(tid || '').replace(/\D/g, '')) || 0, scenarioGroupId: item.__ogeScenarioMeta?.groupId || '' });
                 
                 let stickerHTMLInteractive = "";
                 const paperAnswerLine = interactiveTaskNumber === 19 && item.task19Single
@@ -8628,7 +8640,7 @@ ${window.SCRIPT_END}
 
 </script>
 
-<script defer src="presentations.js?v=20261115-input-fix-1"></script>
+<script defer src="presentations.js?v=20261213-trainer-draft"></script>
 
 <script>
 (function(){
