@@ -1,0 +1,45 @@
+name: oge-access-caption
+on:
+  push:
+    branches: [oge-upgrade-20261220]
+    paths: ['.github/workflows/oge-access-caption.yml']
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          set -eu
+          git config user.name github-actions
+          git config user.email github-actions[bot]@users.noreply.github.com
+          cat >/tmp/label.py <<'PY'
+          from pathlib import Path
+          import sys
+          root=Path(sys.argv[1])
+          p=root/'index.html'
+          s=p.read_text()
+          a=s.index('<p class="password-gate-text"><a')
+          b=s.index('</p>',a)+4
+          date='<strong class="oge-access-date" style="display:inline-block;background:#ffdfaa;color:#382600;padding:7px 13px;border-radius:10px;font:700 15px/1.35 Arial,sans-serif">Доступ до 01.01.2028</strong>'
+          link=s[a+len('<p class="password-gate-text">'):s.index('</a>',a)+4]
+          s=s[:a]+'''<div style="margin:10px auto 16px">'''+date+'''</div><h3 class="password-gate-text" style="font-size:18px;font-weight:700;margin-bottom:10px">Выберите версию</h3>'''+link.replace('Открыть бесплатно','Открыть бесплатную версию')+'''<p class="password-gate-text" style="margin-bottom:10px">Полная версия по паролю</p>'''+s[b:]
+          s=s.replace('<div class="instruction-actions-row">','<div class="instruction-actions-row"><div style="margin-right:auto">'+date+'</div>',1)
+          s=s.replace('</head>','<style>#passwordGate{overflow-y:auto;align-items:safe center}.password-gate-card{margin:auto}@media(max-width:650px){.instruction-actions-row>div:first-child{width:100%;text-align:center}}</style></head>',1)
+          assert s.count('class="oge-access-date"')==2
+          p.write_text(s)
+          p=root/'free.html'
+          p.write_text(p.read_text().replace('Войти в полную версию</a>','Войти в полную версию</a><span style="color:#ffdfaa;font-weight:700">Доступ к полной версии до 01.01.2028</span>'))
+          PY
+          git switch oge-review-20261220
+          python /tmp/label.py .
+          git commit -qam 'Show OGE access date above the version selector and in the generator'
+          git push origin HEAD
+          git switch -c oge-preview-label-20261220 946a22596164d3b1d5fe677963fcfb4b13664728
+          python /tmp/label.py preview-oge
+          git diff --exit-code -- . ':!preview-oge'
+          git commit -qam 'Show access date and version choices in preview'
+          git push origin HEAD
