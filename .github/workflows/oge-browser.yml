@@ -1,0 +1,71 @@
+name: oge-browser
+on:
+  push:
+    branches: [oge-upgrade-20261220]
+    paths: ['.github/workflows/oge-browser.yml']
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          set -eu
+          git switch oge-review-20261220
+          git config user.name github-actions
+          git config user.email github-actions[bot]@users.noreply.github.com
+          pip -q install playwright pypdf
+          python -m playwright install chromium --only-shell >/dev/null
+          python -m http.server 8800 >/tmp/serve.log 2>&1 &
+          cat > v.html <<'EOF'
+          <!doctype html><meta charset="utf-8"><title>ОГЭ · Вариант ученика</title><p>Открываем вариант…</p><script>const m=location.hash.match(/^#([a-f0-9]{12}|preview)\.([\w-]+)$/);if(m)location.replace('./index.html#student='+m[2]);else document.querySelector('p').textContent='Проверьте ссылку на вариант.'</script>
+          EOF
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          from pypdf import PdfReader
+          import re
+          url='http://127.0.0.1:8800/'
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(args=['--no-sandbox'])
+           def page():
+            t=b.new_page()
+            t.on('pageerror',lambda e: print('JS',str(e)[:150],flush=True))
+            t.on('dialog',lambda d:(print('dialog',d.message[:190],flush=True),d.dismiss()))
+            return t
+           t=page()
+           src=Path('index.html').read_text()
+           k=re.search(r"var SESSION_STORAGE_KEY = '([^']+)'",src)[1]
+           h=re.search(r'var PASSWORD_HASH = (\d+)',src)[1]
+           t.add_init_script(f"sessionStorage.setItem('{k}','{h}')")
+           t.goto(url,timeout=90000)
+           t.wait_for_selector('.oge-fast-btn:not(:disabled)',timeout=60000)
+           print('ready',flush=True)
+           for mode in ['full','manual']:
+            if mode=='manual':
+             t.evaluate("""()=>{for(const n of [6,12,15,20]){const e=document.getElementById('count-task'+n)||document.getElementById('count-'+n);e.value=1;e.dispatchEvent(new Event('input'))}document.getElementById('oge-manual-count').value=3}""")
+            else:t.fill('#oge-variant-count','2')
+            t.evaluate("m=>safeGenerateVariant(null,m)",mode)
+            t.wait_for_function('!window.ogeGenerationInProgress')
+            print(mode,t.evaluate("ogeVariantBatch.map(b=>ogeKeyTaskEntries(b.snapshot).map(t=>t.num))"),flush=True)
+            t.evaluate("ogeSelectVariant(1)")
+            t.evaluate("ogeLink()")
+            link=t.input_value('#oge-url')
+            print('URL size',len(link),flush=True)
+            t.evaluate("document.getElementById('oge-linkbox').close()")
+            u=page()
+            u.goto(link,timeout=90000)
+            u.wait_for_timeout(3500)
+            print('pupil',u.evaluate("[document.documentElement.className,document.body.innerText.slice(0,90)]"),flush=True)
+            u.close()
+            for fmt in ['without','with','keys']:
+             try:
+              with t.expect_download(timeout=45000) as ev:t.evaluate("f=>{if(f==='keys')downloadAnswers();else downloadPrintPDF(f)}",fmt)
+              pdf=PdfReader(ev.value.path())
+              print('PDF',fmt,len(pdf.pages),flush=True)
+             except Exception as e:print(str(e)[:160],flush=True)
+           b.close()
+          PY
