@@ -1,0 +1,73 @@
+(()=>{
+const $=id=>document.getElementById(id);
+const controls=()=>[...document.querySelectorAll('input,select')].filter(e=>['number','checkbox','radio','select-one','range'].includes(e.type)&&!e.closest('#passwordGate,#output-section')&&e.id!=='oge-active-variant');
+const read=e=>/checkbox|radio/.test(e.type)?+e.checked:e.value;
+let defaults;
+const whenReady=async()=>{for(let i=0;i<600;i++){if(document.querySelector('.oge-fast-btn:not(:disabled)'))return;await new Promise(r=>setTimeout(r,100))}throw Error('Не загрузились все задания')};
+const seed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
+function run(n,fn){
+ const orig=Math.random;
+ Math.random=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296};
+ try{return fn()}finally{Math.random=orig}
+}
+const digest=()=>{let h=2166136261;for(const b of window.ogeVariantSnapshot)for(const t of b.tasks){const str=JSON.stringify([b.tid,t.text,t.displayText,t.answer,t.examNumber,t.__ogeScenarioMeta?.groupId]);for(let i=0;i<str.length;i++)h=Math.imul(h^str.charCodeAt(i),16777619)}return h>>>0};
+let recipe;
+window.ogeStartBatch=(full,count)=>{
+ const changes=[];
+ controls().forEach((el,i)=>{if(read(el)!==defaults?.[i])changes.push([i,read(el)])});
+ recipe={full,count,changes,custom:!!window.ogeScenarioFiltersCustomized,seeds:[],edits:[]};
+};
+window.ogeDraw=(opts)=>{const n=seed();recipe.seeds.push(n);run(n,()=>generateVariant(opts))};
+const replace=window.replaceOgeVariantTask;
+window.replaceOgeVariantTask=(b,i,m='inside')=>{let n=seed();run(n,()=>replace(b,i,m));recipe?.edits.push([window.ogeActiveVariantIndex||0,b,i,m,n])};
+async function zip(data,unpack=false){
+ const stream=new Blob([data]).stream().pipeThrough(unpack?new DecompressionStream('deflate'):new CompressionStream('deflate'));
+ return new Uint8Array(await new Response(stream).arrayBuffer())
+}
+window.ogeLink=async()=>{
+ try{
+ if(!recipe||!window.ogeVariantSnapshot)throw Error('Сначала создайте вариант');
+ const index=window.ogeActiveVariantIndex||0;
+ const obj={...recipe,index,hash:digest(),until:Date.now()+1814400000};
+ const bytes=await zip(JSON.stringify(obj));
+ if(bytes.length>8000)throw Error('Слишком большая выборка. Скачайте интерактивный файл.');
+ const url=new URL('v.html',location.href);
+ url.hash=(window.ogeVersion||'preview')+'.'+btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+ $('oge-url').value=url.href;$('oge-linkbox').showModal();$('oge-url').select();
+ try{await navigator.clipboard.writeText(url.href);$('oge-note').textContent='Ссылка скопирована · 21 день'}catch{}
+ }catch(e){alert(e.message)}
+};
+async function replay(token){
+ if(token.length>12000)throw Error('Некорректная ссылка');
+ const a=JSON.parse(new TextDecoder().decode(await zip(Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0)),true)));
+ if(!(a.until>Date.now()))throw Error('Срок ссылки истёк. Попросите учителя создать новую.');
+ if(!Number.isInteger(a.count)||a.count<1||a.count>40||!Number.isInteger(a.index)||a.index<0||a.index>=a.count||a.edits.length>500)throw Error('Проверьте ссылку');
+ const c=controls();
+ for(const [i,v] of a.changes){
+ const el=c[i];if(!Number.isInteger(i)||!el)throw Error('Настройки изменились');
+ if(/checkbox|radio/.test(el.type))el.checked=!!v;
+ else if(el.type==='select-one'){if([...el.options].some(o=>o.value===v))el.value=v}
+ else if(Number.isFinite(+v)&&+v>=0&&+v<=10000)el.value=String(+v);
+ }
+ window.ogeScenarioFiltersCustomized=!!a.custom;
+ window.ogeGenerationMode=a.full?'full':'manual';
+ const usageCounts=new Map(),fullPrototypeDecks=a.full?new Map():null;
+ window.ogeVariantBatch=[];
+ for(let i=0;i<a.count;i++){
+ run(a.seeds[i],()=>generateVariant({silent:a.count!==1,usageCounts,autoFull:!!a.full,fullPrototypeDecks}));
+ window.ogeVariantBatch.push(ogeBuildBatchEntry());ogeRecordUsage(window.ogeVariantSnapshot,usageCounts)
+ }
+ for(const [k,b,i,m,n] of a.edits){ogeSelectVariant(k);run(n,()=>replace(b,i,m))}
+ ogeSelectVariant(a.index);
+ if(digest()!==a.hash)throw Error('Не удалось восстановить именно этот вариант. Попросите учителя прислать файл.');
+ const blob=await ogePrepareStudentHTML(true);
+ if(!blob)throw Error('Не удалось открыть задания');
+ const html=await blob.text();
+ document.open();document.write(html);document.close();
+}
+window.addEventListener('load',async()=>{
+ try{await whenReady();defaults=controls().map(read);
+ if(location.hash.startsWith('#student='))await replay(location.hash.slice(9));
+ }catch(e){if(location.hash.startsWith('#student='))$('passwordGate').textContent=e.message;else console.error(e)}
+});
+})();
