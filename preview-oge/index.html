@@ -636,6 +636,9 @@
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
             }
+            .task-print-img .t18-source-figure img {
+                width:auto!important;height:auto!important;max-width:100%!important;margin:0 auto!important;
+            }
             .task-print-text img,
             .task-print-text svg {
                 display: block !important;
@@ -6912,7 +6915,7 @@ html,body{margin:0!important;padding:0!important;background:#fff!important;color
 .oge-manual-collection .task-print-flex:has(.sticker-print):has(.task-print-img){gap:1.5mm!important;}
 .oge-manual-collection .task-print-flex:has(.sticker-print) .task-print-img{flex:0 0 41mm!important;max-width:41mm!important;min-width:35mm!important;display:block!important;}
 .oge-manual-collection .task-print-img .t18-source-figure{display:block!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;line-height:0!important;}
-.oge-manual-collection .task-print-img .t18-source-figure img{display:block!important;width:100%!important;max-height:52mm!important;opacity:1!important;visibility:visible!important;object-fit:contain!important;}
+.oge-manual-collection .task-print-img .t18-source-figure img{display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:52mm!important;margin:0 auto!important;opacity:1!important;visibility:visible!important;object-fit:contain!important;}
 
 .oge-manual-collection img,.oge-manual-collection svg{max-width:100%;height:auto;}
 .oge-manual-collection .sticker-print{flex:0 0 22mm!important;width:22mm!important;max-width:22mm!important;margin:0 0 0 1mm!important;position:static!important;transform:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;break-inside:avoid!important;}
@@ -7426,6 +7429,11 @@ html,body{margin:0!important;padding:0!important;background:#fff!important;color
                 object-fit:contain !important;
                 margin:0 !important;
             }
+            /* Клетчатый чертёж №18: реальные пропорции, а не width:100% с отдельным ограничением высоты. */
+            .print-page .task-print-img .t18-source-figure img,
+            .print-page .oge-image-grid-print .oge-image-grid-figure .t18-source-figure img {
+                width:auto!important;height:auto!important;max-width:100%!important;object-fit:contain!important;margin:0 auto!important;
+            }
             .print-page .oge-image-grid-print .oge-image-grid-solution {
                 flex:1 1 0 !important;
                 min-width:0 !important;
@@ -7810,6 +7818,9 @@ html,body{margin:0;padding:0;color:#111;background:#fff;font-family:"Times New R
 .oge-exam-geometry .oge-exam-diagram{margin:0;}
 .oge-exam-geometry .oge-exam-diagram img,.oge-exam-geometry .oge-exam-diagram svg{max-height:30mm;}
 .oge-exam-task svg,.oge-exam-intro svg,.oge-exam-task img,.oge-exam-intro img{max-width:100%;height:auto;object-fit:contain;}
+/* №18: масштабируем обе оси пропорционально. html2canvas не гарантирует object-fit
+   при одновременных width:100% и max-height; квадратная сетка должна остаться квадратной. */
+.oge-exam-task[data-exam-task="18"] .oge-exam-diagram :is(img,svg),.oge-exam-task[data-exam-task="18"] .t18-source-figure img{display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:30mm!important;object-fit:contain!important;margin:0 auto!important;}
 .oge-exam-intro img,.oge-exam-intro svg{display:block;max-width:100%!important;max-height:var(--oge-intro-image-max,42mm)!important;width:auto!important;height:auto!important;margin:1mm auto!important;object-fit:contain;}
 .oge-exam-intro .practice-figure-card{margin:1mm 0!important;padding:0!important;}
 .oge-exam-full-variant .oge-exam-intro-locked{break-inside:avoid;page-break-inside:avoid;}
