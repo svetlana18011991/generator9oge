@@ -1,0 +1,55 @@
+name: Publish OGE with 21-day versions
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '35 4 * * *'
+permissions:
+  contents: read
+  pages: write
+  actions: read
+  id-token: write
+concurrency:
+  group: oge-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/configure-pages@v5
+      - name: Build current OGE site and active links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node --check oge_links.js
+          node --check pdf_export.js
+          prior=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/oge-pages.yml/runs?status=success&per_page=1" --jq '.workflow_runs[]|[.id,.head_sha]|@tsv')
+          args=()
+          if [[ -n "$prior" ]]; then
+            read -r id sha <<< "$prior"
+            gh run download "$id" --name oge-state --dir "$RUNNER_TEMP/prev"
+            args=("$RUNNER_TEMP/prev/oge-release.json" "$sha")
+          fi
+          python oge_versions/build.py "$RUNNER_TEMP/site" "${args[@]}"
+          test -s "$RUNNER_TEMP/site/free.html"
+          test -s "$RUNNER_TEMP/site/v.html"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oge-state
+          path: ${{ runner.temp }}/site/oge-release.json
+          retention-days: 90
+          overwrite: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/site
+      - uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
