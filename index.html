@@ -2029,8 +2029,8 @@ body.auth-locked > *:not(#passwordGate) {
 
         <div id="task-total-panel" class="task-total-panel">
             <div class="task-total-text">📊 Набрано задач: <span id="task-total-count">0</span></div>
-            <button type="button" class="task-total-reset" onclick="resetTaskCounts()">🔄 Сбросить набор</button>
             <button type="button" class="task-total-reset" onclick="document.querySelector('.oge-manual-btn')?.scrollIntoView({behavior:'smooth',block:'center'});">➡️ К генерации</button>
+            <button type="button" class="task-total-reset" onclick="resetTaskCounts()">🔄 Сбросить набор</button>
             <div id="task-total-note" class="task-total-note">Набор заданий сброшен.</div>
         </div>
 
@@ -7596,8 +7596,8 @@ ${window.SCRIPT_END}
         overlay.innerHTML=`<div role="dialog" aria-modal="true" aria-labelledby="oge-print-choose-title" style="background:#fff;color:#142538;width:min(500px,96vw);padding:26px;border:2px solid #f0a729;border-radius:14px;box-shadow:0 15px 55px #0005;font:16px/1.48 Arial,sans-serif;">
             <h2 id="oge-print-choose-title" style="font:700 23px Arial,sans-serif;margin:0 0 10px;color:#093d5d">Как подготовить задания к печати?</h2>
             <p style="margin:0 0 20px;color:#526474">Выберите формат рабочей тетради. Условия, чертежи и строки для ответов сохраняются в обоих вариантах.</p>
-            <button type="button" data-oge-print-choice="with" style="display:block;width:100%;text-align:left;border:1px solid #80bbdb;border-radius:9px;background:#eaf6fd;padding:13px 15px;cursor:pointer;font:inherit;margin-bottom:10px"><b>С полями для решения</b><small style="display:block;color:#415970;margin-top:4px">Клетчатое поле для заданий первой части и большое поле для второй части.</small></button>
-            <button type="button" data-oge-print-choice="without" style="display:block;width:100%;text-align:left;border:1px solid #cdd9e2;border-radius:9px;background:#f8fafc;padding:13px 15px;cursor:pointer;font:inherit"><b>Без полей для решения</b><small style="display:block;color:#415970;margin-top:4px">Компактная распечатка: только условия, рисунки и строки для ответов.</small></button>
+            <button type="button" data-oge-print-choice="without" style="display:block;width:100%;text-align:left;border:1px solid #cdd9e2;border-radius:9px;background:#f8fafc;padding:13px 15px;cursor:pointer;font:inherit;margin-bottom:10px"><b>Без полей для решения</b><small style="display:block;color:#415970;margin-top:4px">Компактная распечатка: только условия, рисунки и строки для ответов.</small></button>
+            <button type="button" data-oge-print-choice="with" style="display:block;width:100%;text-align:left;border:1px solid #80bbdb;border-radius:9px;background:#eaf6fd;padding:13px 15px;cursor:pointer;font:inherit"><b>С полями для решения</b><small style="display:block;color:#415970;margin-top:4px">Клетчатое поле для заданий первой части и большое поле для второй части.</small></button>
             <div style="text-align:right;margin-top:18px"><button type="button" data-oge-print-cancel style="border:0;background:transparent;color:#516374;font:inherit;cursor:pointer;padding:6px">Отмена</button></div>
         </div>`;
         let onKey=null;
@@ -7612,7 +7612,7 @@ ${window.SCRIPT_END}
             requestAnimationFrame(()=>downloadPrintPDF(mode));
         }));
         document.body.appendChild(overlay);
-        overlay.querySelector('[data-oge-print-choice="with"]').focus();
+        overlay.querySelector('[data-oge-print-choice="without"]').focus();
     }
     function downloadPrintPDF(solutionMode) {
         const hasBatch=Array.isArray(window.ogeVariantBatch)&&window.ogeVariantBatch.length;
