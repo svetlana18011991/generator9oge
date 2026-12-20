@@ -1,0 +1,137 @@
+name: oge-verify
+on:
+  push:
+    branches: [oge-upgrade-20261220]
+    paths: ['.github/workflows/oge-verify.yml']
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          set -eu
+          git switch oge-review-20261220
+          git config user.name github-actions
+          git config user.email github-actions[bot]@users.noreply.github.com
+          pip -q install playwright pypdf
+          python -m playwright install chromium --only-shell >/dev/null
+          python -m http.server 8800 >/tmp/serve.log 2>&1 &
+          mkdir -p oge_versions
+          cat >oge_versions/build.py <<'EOF'
+          from pathlib import Path
+          import re, json, os, sys, time, subprocess, urllib.parse
+          def git(*a):return subprocess.check_output(['git',*a])
+          head=git('rev-parse','HEAD').decode().strip()
+          now=int(time.time())
+          out=Path(sys.argv[1])
+          out.mkdir()
+          versions={}
+          if len(sys.argv)>2:
+           prev=json.loads(Path(sys.argv[2]).read_text())
+           assert prev['active']==sys.argv[3][:12]
+           for k,v in prev['versions'].items():
+            assert re.fullmatch('[a-f0-9]{40}',v['sha']) and v['sha'][:12]==k
+            if not v['retired']:v['retired']=now
+            if now-v['retired']<23*86400:versions[k]=v
+          versions[head[:12]]={'sha':head,'retired':None}
+          def tree(sha):
+           files={}
+           for e in git('ls-tree','-rz',sha).split(b'\0'):
+            if not e:continue
+            meta,name=e.split(b'\t',1)
+            name=name.decode()
+            if any(p.startswith('.') for p in Path(name).parts) or name.split('/')[0] in ('tests','CNAME','oge_versions'):continue
+            if meta.startswith(b'100'):files[name]=meta.split()[-1].decode()
+           return files
+          def put(name,data):
+           p=out/name;p.parent.mkdir(parents=True,exist_ok=True)
+           if isinstance(data,str):data=data.encode()
+           p.write_bytes(data)
+          current=tree(head)
+          for name,oid in current.items():
+           if name not in ('index.html','v.html'):put(name,git('cat-file','blob',oid))
+          for k,v in versions.items():
+           files=tree(v['sha'])
+           html=git('cat-file','blob',files['index.html']).decode()
+           def replace(m):
+            name=urllib.parse.unquote(urllib.parse.urlsplit(m[2]).path).removeprefix('./')
+            if name not in files:return m[0]
+            oid=files[name]
+            if current.get(name)!=oid:
+             name='oge-objects/'+oid+Path(name).suffix
+             if not (out/name).exists():put(name,git('cat-file','blob',oid))
+            return m[1]+name+'?v='+oid[:16]+m[3]
+           html=re.sub(r'(<script\b[^>]*?\bsrc=["\x27])([^"\x27]{1,250})(["\x27])',replace,html,flags=re.I)
+           html=html.replace('<head>','<head><script>window.ogeVersion="'+k+'";</script>',1)
+           if k==head[:12]:put('index.html',html)
+           put('oge-archive/'+k+'/index.html',html.replace('<head>','<head><base href="../../">',1))
+          put('v.html','''<!doctype html><meta charset="utf-8"><title>ОГЭ · Вариант ученика</title><p>Открываем вариант…</p><script>const m=location.hash.match(/^#([a-f0-9]{12})\\.([a-zA-Z0-9_-]+)$/);if(m&&'''+json.dumps(list(versions))+'''.includes(m[1]))location.replace('oge-archive/'+m[1]+'/index.html#student='+m[2]);else document.querySelector('p').textContent='Срок действия ссылки истёк или ссылка указана не полностью. Обратитесь к учителю.'</script>''')
+          put('oge-release.json',json.dumps(dict(active=head[:12],versions=versions)))
+          put('.nojekyll','')
+          size=sum(x.stat().st_size for x in out.rglob('*') if x.is_file())
+          print('Size:',size,'versions:',len(versions))
+          if size>950000000:raise ValueError('Publication too large')
+          
+          EOF
+          git add oge_versions/build.py
+          git commit -qm 'ОГЭ: хранить общие файлы банка однократно для 21-дневных ссылок'
+          git push origin HEAD
+          python oge_versions/build.py "$RUNNER_TEMP/old"
+          git commit --allow-empty -qm 'test second release'
+          python oge_versions/build.py "$RUNNER_TEMP/new" "$RUNNER_TEMP/old/oge-release.json" "$(git rev-parse HEAD^)"
+          cd "$RUNNER_TEMP/new"
+          python -m http.server 8801 >/tmp/server2.log 2>&1 &
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          from pypdf import PdfReader
+          import re
+          url='http://127.0.0.1:8801/'
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(args=['--no-sandbox'])
+           def page():
+            t=b.new_page()
+            t.on('pageerror',lambda e: print('JS',str(e)[:150],flush=True))
+            t.on('dialog',lambda d:(print('dialog',d.message[:190],flush=True),d.dismiss()))
+            return t
+           t=page()
+           src=Path('index.html').read_text()
+           k=re.search(r"var SESSION_STORAGE_KEY = '([^']+)'",src)[1]
+           h=re.search(r'var PASSWORD_HASH = (\d+)',src)[1]
+           t.add_init_script(f"sessionStorage.setItem('{k}','{h}')")
+           t.goto(url,timeout=90000)
+           t.wait_for_selector('.oge-fast-btn:not(:disabled)',timeout=60000)
+           print('ready',flush=True)
+           for mode in ['full','manual']:
+            if mode=='manual':
+             t.evaluate("""()=>{for(const n of [6,12,15,20]){const e=document.getElementById('count-task'+n)||document.getElementById('count-'+n);e.value=1;e.dispatchEvent(new Event('input'))}document.getElementById('oge-manual-count').value=3}""")
+            else:t.fill('#oge-variant-count','2')
+            t.evaluate("m=>safeGenerateVariant(null,m)",mode)
+            t.wait_for_function('!window.ogeGenerationInProgress')
+            print(mode,t.evaluate("ogeVariantBatch.map(b=>ogeKeyTaskEntries(b.snapshot).map(t=>t.num))"),flush=True)
+            t.evaluate("ogeSelectVariant(1)")
+            t.evaluate("ogeLink()")
+            link=t.input_value('#oge-url')
+            print('URL size',len(link),flush=True)
+            t.evaluate("document.getElementById('oge-linkbox').close()")
+            u=page()
+            u.goto(link,timeout=90000)
+            u.wait_for_timeout(3500)
+            print('pupil',u.evaluate("[document.documentElement.className,document.body.innerText.slice(0,90)]"),flush=True)
+            if u.locator('#btn-check').count():
+             u.evaluate('checkAll()')
+             with u.expect_download(timeout=6000) as png:u.get_by_text('Скачать карточку результатов').click()
+             print('PNG',png.value.suggested_filename)
+            u.close()
+            for fmt in ['without','with','keys']:
+             try:
+              with t.expect_download(timeout=26000) as ev:t.evaluate("f=>{if(f==='keys')downloadAnswers();else downloadPrintPDF(f)}",fmt)
+              pdf=PdfReader(ev.value.path())
+              print('PDF',fmt,len(pdf.pages),flush=True)
+             except Exception as e:print(str(e)[:160],flush=True)
+           u=page();u.goto(url+'free.html');u.wait_for_timeout(2000);print('FREE',u.locator('li').count(),u.locator('article').inner_text()[:70]);b.close()
+          PY
