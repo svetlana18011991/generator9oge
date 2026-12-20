@@ -1,0 +1,77 @@
+name: oge-grid-ratio-regression
+on:
+  push:
+    branches: [oge-grid-ratio-test-20261221]
+    paths: ['.github/workflows/oge-grid-ratio-regression.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - run: |
+          set -eu
+          pip -q install playwright pypdf pillow
+          python -m playwright install chromium --only-shell >/dev/null
+          printf '<!doctype html><meta charset="utf-8"><script src="pdf_export.js"></script>' >preview-oge/grid-test.html
+          python -m http.server 8800 >/tmp/grid-server.log 2>&1 &
+          python -u - <<'PY'
+          from pathlib import Path
+          import re, json, subprocess
+          from playwright.sync_api import sync_playwright
+          from pypdf import PdfReader
+
+          new = Path('preview-oge/index.html').read_text()
+          old = subprocess.check_output(['git', 'show', '6b5c5add2f2d6c6a820a8f881da3831ca628e0f2:preview-oge/index.html'], text=True)
+          def bank(path):
+              return json.loads(re.search(r'const data = (\{[\s\S]*?\});\s*window\.', Path(path).read_text())[1])
+          primary = bank('task18.js')
+          extra = bank('task18_extra.js')
+          proto = next(p for p in primary['prototypes'] if 'AM короче отрезка BM' in p.get('theory_task',''))
+          source = proto['tasks'][2]['svg_code'].replace('loading="lazy"', 'loading="eager"')
+          art = [t['svg_code'].replace('loading="lazy"', 'loading="eager"') for b in (primary,extra)
+                 for p in b['prototypes'] for t in p['tasks'] if 'svg_code' in t and '<img' in t['svg_code']]
+          def full_css(doc):
+              return doc[doc.index('.oge-exam-diagram{display:block;max-width:100%;'):doc.index('.oge-exam-intro .practice-figure-card')]
+          def manual_css(doc):
+              return doc[doc.index('.oge-manual-collection .task-print-flex{'):doc.index('.oge-manual-collection .sticker-print{')]
+          def full_box(diagram):
+              return '<section class="oge-exam-task oge-exam-geometry" data-exam-task="18"><div>Задание 18. На клетчатой бумаге изображён треугольник ABC.</div><div class="oge-exam-diagram">'+diagram+'</div></section>'
+          def manual_box(diagram):
+              return '<div class="task-print-flex"><div class="task-print-num">18</div><div class="task-print-img">'+diagram+'</div><div class="task-print-text">Условие задания</div></div>'
+          init='<style>body{margin:0}.col{width:135mm}.oge-exam-page{width:277mm;height:190mm;background:#fff}.oge-manual-collection{width:180mm}</style>'
+          def full(doc, diagrams):
+              return '<!doctype html><meta charset="utf-8">'+init+'<style>'+full_css(doc)+'</style><div class="oge-exam-page"><div class="col">'+''.join(map(full_box,diagrams))+'</div></div>'
+          def manual(doc, diagrams):
+              return '<!doctype html><meta charset="utf-8">'+init+'<style>'+manual_css(doc)+'</style><div class="oge-manual-collection">'+''.join(map(manual_box,diagrams))+'</div>'
+          measures="async () => {await Promise.all([...document.images].map(i=>i.decode())); return [...document.images].map(i=>{const r=i.getBoundingClientRect();return {w:r.width,h:r.height,nw:i.naturalWidth,nh:i.naturalHeight,ratio:r.width*i.naturalHeight/(r.height*i.naturalWidth)}})}"
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(args=['--no-sandbox'])
+              page=browser.new_page(viewport={'width':1200,'height':900})
+              page.set_content(full(old,[source]))
+              before=page.evaluate(measures)[0]
+              print('Original CSS distorted box:',before,flush=True)
+              assert before['nw']==before['nh']==320 and abs(before['ratio']-1)>0.25
+              for name,doc in [('full',full(new,art)),('manual',manual(new,art))]:
+                  page.set_content(doc)
+                  result=page.evaluate(measures)
+                  bad=[r for r in result if abs(r['ratio']-1)>.02]
+                  print(name,len(result),'PNG diagrams; mismatches',bad[:4],flush=True)
+                  assert len(result)==len(art) and not bad
+              page.set_content(full(new,[source]))
+              page.add_script_tag(path='preview-oge/html2canvas.min.js')
+              canvas=page.locator('img').evaluate("async i=>{let c=await html2canvas(i,{scale:2.4,logging:false});return [c.width,c.height]}")
+              print('Rendered image in PDF rasterizer:',canvas,flush=True)
+              assert abs(canvas[0]/canvas[1]-1)<.01
+              page.goto('http://127.0.0.1:8800/preview-oge/grid-test.html')
+              page.wait_for_function('window.egeDownloadReadyPrintPdf')
+              with page.expect_download(timeout=90000) as ev:
+                  page.evaluate("(html)=>{egeDownloadReadyPrintPdf(html,'grid-ratio.pdf')}", full(new,[source]).replace('<meta charset="utf-8">','<head><meta charset="utf-8"></head>'))
+              pdf=PdfReader(ev.value.path())
+              assert len(pdf.pages)==1
+              print('Actual PDF download OK; one landscape A4 page',pdf.pages[0].mediabox,flush=True)
+              browser.close()
+          PY
