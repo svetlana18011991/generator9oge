@@ -1625,13 +1625,13 @@ body.auth-locked > *:not(#passwordGate) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
   else init();
 })();</script>
-<script defer src="site_theme.js"></script><script defer src="pdf_export.js"></script><script defer src="oge_links.js"></script></head>
+<script defer src="site_theme.js"></script><script defer src="pdf_export.js"></script><script defer src="oge_links.js"></script><style>#passwordGate{overflow-y:auto;align-items:safe center}.password-gate-card{margin:auto}@media(max-width:650px){.instruction-actions-row>div:first-child{width:100%;text-align:center}}</style></head>
 <body class="auth-locked">
 
 <div id="passwordGate" role="dialog" aria-modal="true" aria-labelledby="passwordGateTitle">
     <form id="passwordGateForm" class="password-gate-card" autocomplete="off">
         <h2 id="passwordGateTitle" class="password-gate-title">Доступ к генератору ОГЭ</h2>
-        <p class="password-gate-text"><a class="password-gate-submit" style="display:block;text-decoration:none;margin-bottom:12px" href="free.html">Открыть бесплатно</a>Полная версия по паролю · Доступ до 01.01.2028</p>
+        <div style="margin:10px auto 16px"><strong class="oge-access-date" style="display:inline-block;background:#ffdfaa;color:#382600;padding:7px 13px;border-radius:10px;font:700 15px/1.35 Arial,sans-serif">Доступ до 01.01.2028</strong></div><h3 class="password-gate-text" style="font-size:18px;font-weight:700;margin-bottom:10px">Выберите версию</h3><a class="password-gate-submit" style="display:block;text-decoration:none;margin-bottom:12px" href="free.html">Открыть бесплатную версию</a><p class="password-gate-text" style="margin-bottom:10px">Полная версия по паролю</p>
         <div class="password-gate-field-wrap">
             <div class="password-gate-inputbox">
                 <input
@@ -1779,7 +1779,7 @@ body.auth-locked > *:not(#passwordGate) {
 <input type="checkbox" id="videoInstructionModalToggle">
 
 <div class="instruction-actions-wrap">
-    <div class="instruction-actions-row">
+    <div class="instruction-actions-row"><div style="margin-right:auto"><strong class="oge-access-date" style="display:inline-block;background:#ffdfaa;color:#382600;padding:7px 13px;border-radius:10px;font:700 15px/1.35 Arial,sans-serif">Доступ до 01.01.2028</strong></div>
         <label for="textInstructionModalToggle" class="instruction-small-btn">📘 Текстовая инструкция</label>
         <label for="videoInstructionModalToggle" class="instruction-small-btn" role="button" tabindex="0">🎬 Видеоинструкция</label>
     </div>
