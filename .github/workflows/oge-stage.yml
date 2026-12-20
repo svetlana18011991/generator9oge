@@ -1,0 +1,155 @@
+name: oge-stage
+on:
+  push:
+    branches: [oge-upgrade-20261220]
+    paths: ['.github/workflows/oge-stage.yml']
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          set -eu
+          git config user.name github-actions
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git switch -c oge-review-20261220 d82251a6e84cd311bc6bc337f2e97f74a9969996
+          git fetch --depth=1 https://github.com/svetlana18011991/generator11prof.git 024462d10f7e756530a8216355effc7a6c58aaa4
+          git checkout FETCH_HEAD -- site_theme.js pdf_export.js mathjax-tex-mml-svg.js html2canvas.min.js jspdf.umd.min.js
+          cat > oge_links.js <<'EOF'
+          (()=>{
+          const $=id=>document.getElementById(id);
+          const controls=()=>[...document.querySelectorAll('input,select')].filter(e=>['number','checkbox','radio','select-one','range'].includes(e.type)&&!e.closest('#passwordGate,#output-section')&&e.id!=='oge-active-variant');
+          const read=e=>/checkbox|radio/.test(e.type)?+e.checked:e.value;
+          let defaults;
+          const whenReady=async()=>{for(let i=0;i<600;i++){if(document.querySelector('.oge-fast-btn:not(:disabled)'))return;await new Promise(r=>setTimeout(r,100))}throw Error('Не загрузились все задания')};
+          const seed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
+          function run(n,fn){
+           const orig=Math.random;
+           Math.random=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296};
+           try{return fn()}finally{Math.random=orig}
+          }
+          const digest=()=>{let h=2166136261;for(const b of window.ogeVariantSnapshot)for(const t of b.tasks){const str=JSON.stringify([b.tid,t.text,t.displayText,t.answer,t.examNumber,t.__ogeScenarioMeta?.groupId]);for(let i=0;i<str.length;i++)h=Math.imul(h^str.charCodeAt(i),16777619)}return h>>>0};
+          let recipe;
+          window.ogeStartBatch=(full,count)=>{
+           const changes=[];
+           controls().forEach((el,i)=>{if(read(el)!==defaults?.[i])changes.push([i,read(el)])});
+           recipe={full,count,changes,custom:!!window.ogeScenarioFiltersCustomized,seeds:[],edits:[]};
+          };
+          window.ogeDraw=(opts)=>{const n=seed();recipe.seeds.push(n);run(n,()=>generateVariant(opts))};
+          const replace=window.replaceOgeVariantTask;
+          window.replaceOgeVariantTask=(b,i,m='inside')=>{let n=seed();run(n,()=>replace(b,i,m));recipe?.edits.push([window.ogeActiveVariantIndex||0,b,i,m,n])};
+          async function zip(data,unpack=false){
+           const stream=new Blob([data]).stream().pipeThrough(unpack?new DecompressionStream('deflate'):new CompressionStream('deflate'));
+           return new Uint8Array(await new Response(stream).arrayBuffer())
+          }
+          window.ogeLink=async()=>{
+           try{
+           if(!recipe||!window.ogeVariantSnapshot)throw Error('Сначала создайте вариант');
+           const index=window.ogeActiveVariantIndex||0;
+           const obj={...recipe,index,hash:digest(),until:Date.now()+1814400000};
+           const bytes=await zip(JSON.stringify(obj));
+           if(bytes.length>8000)throw Error('Слишком большая выборка. Скачайте интерактивный файл.');
+           const url=new URL('v.html',location.href);
+           url.hash=(window.ogeVersion||'preview')+'.'+btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
+           $('oge-url').value=url.href;$('oge-linkbox').showModal();$('oge-url').select();
+           try{await navigator.clipboard.writeText(url.href);$('oge-note').textContent='Ссылка скопирована · 21 день'}catch{}
+           }catch(e){alert(e.message)}
+          };
+          async function replay(token){
+           if(token.length>12000)throw Error('Некорректная ссылка');
+           const a=JSON.parse(new TextDecoder().decode(await zip(Uint8Array.from(atob(token.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0)),true)));
+           if(!(a.until>Date.now()))throw Error('Срок ссылки истёк. Попросите учителя создать новую.');
+           if(!Number.isInteger(a.count)||a.count<1||a.count>40||!Number.isInteger(a.index)||a.index<0||a.index>=a.count||a.edits.length>500)throw Error('Проверьте ссылку');
+           const c=controls();
+           for(const [i,v] of a.changes){
+           const el=c[i];if(!Number.isInteger(i)||!el)throw Error('Настройки изменились');
+           if(/checkbox|radio/.test(el.type))el.checked=!!v;
+           else if(el.type==='select-one'){if([...el.options].some(o=>o.value===v))el.value=v}
+           else if(Number.isFinite(+v)&&+v>=0&&+v<=10000)el.value=String(+v);
+           }
+           window.ogeScenarioFiltersCustomized=!!a.custom;
+           window.ogeGenerationMode=a.full?'full':'manual';
+           const usageCounts=new Map(),fullPrototypeDecks=a.full?new Map():null;
+           window.ogeVariantBatch=[];
+           for(let i=0;i<a.count;i++){
+           run(a.seeds[i],()=>generateVariant({silent:a.count!==1,usageCounts,autoFull:!!a.full,fullPrototypeDecks}));
+           window.ogeVariantBatch.push(ogeBuildBatchEntry());ogeRecordUsage(window.ogeVariantSnapshot,usageCounts)
+           }
+           for(const [k,b,i,m,n] of a.edits){ogeSelectVariant(k);run(n,()=>replace(b,i,m))}
+           ogeSelectVariant(a.index);
+           if(digest()!==a.hash)throw Error('Не удалось восстановить именно этот вариант. Попросите учителя прислать файл.');
+           const blob=await ogePrepareStudentHTML(true);
+           if(!blob)throw Error('Не удалось открыть задания');
+           const html=await blob.text();
+           document.open();document.write(html);document.close();
+          }
+          window.addEventListener('load',async()=>{
+           try{await whenReady();defaults=controls().map(read);
+           if(location.hash.startsWith('#student='))await replay(location.hash.slice(9));
+           }catch(e){if(location.hash.startsWith('#student='))$('passwordGate').textContent=e.message;else console.error(e)}
+          });
+          })();
+          EOF
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path('index.html')
+          s=p.read_text()
+          def sub(a,b):
+           global s
+           assert a in s,a[:60]
+           s=s.replace(a,b,1)
+          sub('</head>','<script defer src="site_theme.js"></script><script defer src="pdf_export.js"></script><script defer src="oge_links.js"></script></head>')
+          sub('Введите пароль из письма, чтобы открыть генератор.','<a class="password-gate-submit" style="display:block;text-decoration:none;margin-bottom:12px" href="free.html">Открыть бесплатно</a>Полная версия по паролю · Доступ до 01.01.2028')
+          sub('<button type="button" class="btn-generate oge-manual-btn"','<label style="display:block;margin:10px auto;font-weight:600">Вариантов по выборке <input type="number" id="oge-manual-count" min="1" max="40" value="1" style="width:72px;padding:8px"></label><button type="button" class="btn-generate oge-manual-btn"')
+          s=s.replace('Сгенерировать выбранные задания','Создать варианты по выборке').replace('Выборочная сборка ниже создаётся в одном экземпляре.','Количество подборок задаётся внизу.').replace('будет создана <strong>одна подборка</strong>','будет создано указанное количество подборок')
+          sub('const count=full ? ogeNormalizeVariantCount() : 1;',"""const manual=document.getElementById('oge-manual-count');
+                  const count=full ? ogeNormalizeVariantCount() : Math.max(1,Math.min(40,Math.floor(+manual.value)||1));
+                  if(!full)manual.value=count;""")
+          sub('window.ogeGenerationInProgress=true;', 'window.ogeStartBatch(full,count);window.ogeGenerationInProgress=true;')
+          sub('generateVariant({silent:count!==1','window.ogeDraw({silent:count!==1')
+          sub('<button class="btn-dl btn-html"',"""<button class="btn-dl" style="background:#087871" onclick="ogeLink()">Ссылка ученику</button>
+          <dialog id="oge-linkbox" style="border:0;border-radius:20px;padding:24px;width:min(440px,80vw)"><h3 id="oge-note">Ссылка ученику · 21 день</h3><input readonly id="oge-url" style="width:100%;padding:10px;box-sizing:border-box" onclick="this.select()"><p><button class="btn-dl btn-html" onclick="navigator.clipboard.writeText(document.getElementById('oge-url').value)">Копировать</button> <button class="btn-dl btn-pdf" onclick="this.closest('dialog').close()">Закрыть</button></p></dialog>
+          <button class="btn-dl btn-html" """)
+          sub('async function ogePrepareStudentHTML()', 'async function ogePrepareStudentHTML(forLink=false)')
+          sub('await downloadBlobSafely(blob, "Интерактивный','if(forLink)return blob;await downloadBlobSafely(blob, "Интерактивный')
+          sub('const blob = new Blob([html], {type:\'text/html;charset=utf-8\'});','return window.egeDownloadReadyPrintPdf(html,filename);')
+          j=s.index('return window.egeDownloadReadyPrintPdf(html,filename);')
+          k=s.index('function ogePrintToolsHTML',j)
+          s=s[:j]+'return window.egeDownloadReadyPrintPdf(html,filename);\n    }\n    '+s[k:]
+          sub('if(isManual){ ogeDownloadManualPrintLikeEGE(withSolutions); return; }','')
+          sub("const pages=isManual ? ogeBuildManualPrintHTML() : buildOgeBatchPrintHTML(withSolutions);","const pages=buildOgeBatchPrintHTML(withSolutions);")
+          sub("const manualCSS=isManual ? ogeManualPrintCSS() : '';","const manualCSS='';")
+          sub("try { if (paginate) paginate(); addPrintableGridLines(); fitPrintableGridLines(); }","try { if (paginate) paginate(); addPrintableGridLines(); fitPrintableGridLines(); window.__egePDFReady=true; }")
+          sub("downloadBlobSafely(new Blob([html], {type:'text/html;charset=utf-8'}),","window.egeDownloadReadyPrintPdf(html,")
+          s=s.replace('🖨️ Файл для печати (PDF)','Скачать PDF')
+          s=re.sub(r'<li><strong>«Файл для печати \(PDF\)».*?</li>','<li>Выберите «Скачать PDF» и укажите, нужны ли поля для решения.</li>',s)
+          p.write_text(s)
+          p=Path('pdf_export.js')
+          s=p.read_text().replace('ege-exam-','oge-exam-').replace('181 : paperH','190 : paperH')
+          s=s.replace("if (/window\\.print\\s*\\(/.test(html))", "if (html.includes('oge-print-tools'))")
+          s=s.replace('let landscape = pages.length > 0;',"""if(!pages.length) {
+                  for(const section of doc.querySelectorAll('.key-section')){
+                    const page=doc.createElement('article');
+                    page.style.cssText='width:277mm;height:190mm;background:white;margin:0;box-sizing:border-box;padding:4mm';
+                    section.before(page); page.append(section);section.style.overflow='visible';
+                    const title=doc.createElement('h2');title.textContent='ОГЭ · Ответы · '+(pages.length+1);section.prepend(title);
+                    section.style.zoom=Math.min(1,(page.clientHeight-36)/section.scrollHeight);
+                    pages.push(page);
+                  }
+                }
+                let landscape = pages.length > 0;""")
+          p.write_text(s)
+          p=Path('site_theme.js')
+          p.write_text(p.read_text().replace('generator11prof','generator9oge'))
+          
+          PY
+          node --check oge_links.js
+          node --check pdf_export.js
+          git add index.html oge_links.js site_theme.js pdf_export.js
+          git commit -qm 'ОГЭ: серии подборок, темы, ссылки и прямой экспорт в PDF'
+          git push origin HEAD
