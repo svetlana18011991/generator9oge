@@ -7054,7 +7054,7 @@ html,body{margin:0!important;padding:0!important;background:#fff!important;color
                 }, function(error){ clearTimeout(timer); reject(error); });
             });
         }
-        function fail(message, error) {
+        function fail(message, error) {window.__egePDFError=message;
             console.error('Подготовка печати', error);
             status.textContent = message;
             status.setAttribute('data-error', '');
@@ -7145,7 +7145,7 @@ html,body{margin:0!important;padding:0!important;background:#fff!important;color
             macros:{tg:'\\operatorname{tg}',ctg:'\\operatorname{ctg}',arctg:'\\operatorname{arctg}',arcctg:'\\operatorname{arcctg}'}}};
         const html=`<!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><title>ОГЭ · подборка для печати</title>
-<base href="https://svetlana18011991.github.io/generator9oge/">
+<base href="${new URL(".",location.href).href}">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
 <script>window.MathJax=${JSON.stringify(config)};${window.SCRIPT_END}
 <script id="oge-print-mathjax" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">${window.SCRIPT_END}
@@ -7652,7 +7652,7 @@ ${window.SCRIPT_END}
         };
         const printHtml = `<!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><title>${isManual ? 'ОГЭ · подборка заданий для печати' : 'ОГЭ · варианты для печати'}</title>
-<base href="https://svetlana18011991.github.io/generator9oge/">
+<base href="${new URL(".",location.href).href}">
 <script>window.MathJax=${JSON.stringify(printMathJaxConfig)};${window.SCRIPT_END}
 ${'<script id="oge-print-mathjax" defer src="mathjax-tex-mml-svg.js">'+window.SCRIPT_END}
 <style>
