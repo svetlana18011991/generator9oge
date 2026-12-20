@@ -14,20 +14,31 @@ html[data-site-theme=light] body,html[data-site-theme=light] #passwordGate{backg
 html[data-site-theme=light] .generator-starfield{opacity:.18;background:none}
 html[data-site-theme=light] .sidebar,html[data-site-theme=light] .main-content,html[data-site-theme=light] .panel,html[data-site-theme=light] .password-gate-card{background:linear-gradient(145deg,#fffdf9,#f8f3e9)!important;color:#39332d!important;border-color:#d8c5a7!important;box-shadow:0 12px 35px #80613b15!important;}
 html[data-site-theme=light] .task-row,html[data-site-theme=light] .task-total-panel{background:#f7f0e5!important;color:#39332d!important;border-color:#c79a5a;}
-html[data-site-theme=light] .random-variant-panel,html[data-site-theme=light] .ege-variant-switch{background:#fff4df!important;color:#53402e!important;border-color:#d8b47d!important;}
-html[data-site-theme=light] :is(.main-content,.sidebar,.panel,#passwordGate)>:is(h1,h2),html[data-site-theme=light] .header h1,html[data-site-theme=light] #passwordGate :is(.gate-main-title,.password-gate-title),html[data-site-theme=light] .random-variant-panel-title,html[data-site-theme=light] .task-total-text,html[data-site-theme=light] .extra-task-title,html[data-site-theme=light] .ege-variant-count-label{color:#925118!important;}
-html[data-site-theme=light] :is(.sub,.brand,.panel p,.free-modes legend,#variantStatus,.proto-item,.random-variant-panel-note,.ege-fast-manual-tip,.ege-manual-hint,.password-gate-text,.password-gate-remember,.password-gate-note),html[data-site-theme=light] #passwordGate :is(.gate-main-subtitle,.gate-caption,.gate-brand,.gate-back){color:#675b4e!important;}
+html[data-site-theme=light] .oge-fast-variant-panel,html[data-site-theme=light] .oge-variant-switch{background:#fff4df!important;color:#53402e!important;border-color:#d8b47d!important;}
+html[data-site-theme=light] :is(.main-content,.sidebar,.panel,#passwordGate)>:is(h1,h2),html[data-site-theme=light] .header h1,html[data-site-theme=light] #passwordGate :is(.gate-main-title,.password-gate-title),html[data-site-theme=light] .oge-fast-panel-title,html[data-site-theme=light] .task-total-text,html[data-site-theme=light] .extra-task-title,html[data-site-theme=light] .oge-variant-count-label{color:#925118!important;}
+html[data-site-theme=light] :is(.sub,.brand,.panel p,.free-modes legend,#variantStatus,.proto-item,.oge-fast-panel-note,.oge-fast-manual-tip,.oge-manual-hint,.password-gate-text,.password-gate-remember,.password-gate-note),html[data-site-theme=light] #passwordGate :is(.gate-main-subtitle,.gate-caption,.gate-brand,.gate-back){color:#675b4e!important;}
 html[data-site-theme=light] :is(.nav a,.social-btn,.btn-generate,.task-total-reset,.count-btn,.outline,.instruction-small-btn),html[data-site-theme=light] #passwordGate :is(.gate-top-link,.gate-option-outline,.gate-option-video){background:#fffaf1!important;color:#925118!important;border-color:#c49b65!important;}
 html[data-site-theme=light] :is(.btn-generate,.social-btn,.outline,.nav a,.count-btn):hover{background:#f0dfc5!important;color:#693b13!important;}
 html[data-site-theme=light] :is(.primary,.btn-random-variant,.task-total-jump,.password-gate-submit),html[data-site-theme=light] #passwordGate .gate-option-primary{background:#c88d43!important;color:#241b11!important;border-color:#b97a34!important;}
-html[data-site-theme=light] :is(.theme-select,.task-row input[type=number],#ege-variant-count,.ege-variant-switch select,.btn-settings){background:#fffdf8!important;color:#684421!important;border-color:#cbb99f!important;}
+html[data-site-theme=light] :is(.theme-select,.task-row input[type=number],#oge-variant-count,#oge-manual-count,.oge-variant-switch select,.btn-settings){background:#fffdf8!important;color:#684421!important;border-color:#cbb99f!important;}
 html[data-site-theme=light] .task-row [style*="color: #bbb"],html[data-site-theme=light] .main-content>div[style*="color: #bbb"],html[data-site-theme=light] .sidebar [style*="color: #bbb"],html[data-site-theme=light] .sidebar [style*="color: #ddd"],html[data-site-theme=light] .task-row [style*="color: #888"]{color:#675b4e!important;}
 html[data-site-theme=light] .sidebar [style*="background: #2a2a2a"]{background:#f2ecdf!important;}
-html[data-site-theme=light] .proto-select-all,html[data-site-theme=light] .ege-manual-hint a{color:#925118!important;}
+html[data-site-theme=light] .proto-select-all,html[data-site-theme=light] .oge-manual-hint a{color:#925118!important;}
 html[data-site-theme=light] .error,html[data-site-theme=light] .password-gate-error{color:#a42626!important;}
 html[data-site-theme=light] .site-theme-switch{background:#fffaf1;color:#805021;border-color:#c49b65}
 html[data-site-theme=light] .upgrade{border-color:#d8c5a7}
 html[data-site-theme=light] .paper .outline{color:#925118!important}
+/* Контраст элементов генератора ОГЭ в светлой теме. */
+html[data-site-theme=light] .oge-fast-variant-panel{background:linear-gradient(130deg,#e7f4ef,#fff4df)!important;border-color:#76b5a8!important;}
+html[data-site-theme=light] :is(.oge-fast-panel-title,.oge-variant-count-label){color:#80501f!important;text-shadow:none!important;}
+html[data-site-theme=light] :is(.oge-fast-panel-note,.oge-fast-manual-tip,.oge-manual-hint){color:#394944!important;}
+html[data-site-theme=light] :is(#oge-variant-count,#oge-manual-count,.oge-variant-switch select){background:#fffdf8!important;color:#39332d!important;border-color:#62998d!important;}
+html[data-site-theme=light] .oge-manual-generation-row>label{color:#39332d!important;}
+html[data-site-theme=light] .proto-topic-header{color:#145b53!important;background:#e7f4ef!important;border-color:#76b5a8!important;}
+html[data-site-theme=light] .task-total-note{color:#286343!important;}
+html[data-site-theme=light] .extra-task-title{text-shadow:none!important;}
+html[data-site-theme=light] .sidebar [style*="color: #888"]{color:#675b4e!important;}
+html[data-site-theme=light] .sidebar [style*="color: #4CAF50"]{color:#286343!important;}
 @media(max-width:800px){body:not(.auth-locked){padding-top:60px!important}#passwordGate{padding-top:60px!important}.site-theme-switch{top:8px;right:8px;}}
 }
 @media print{.site-theme-switch{display:none!important}}
