@@ -1,0 +1,104 @@
+name: oge-preview-site
+on:
+  push:
+    branches: [oge-upgrade-20261220]
+    paths: ['.github/workflows/oge-preview-site.yml']
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          set -eu
+          git config user.name github-actions
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git switch -c oge-preview-tested-20261220 d82251a6e84cd311bc6bc337f2e97f74a9969996
+          test ! -e preview-oge
+          mkdir preview-oge
+          git archive 25566774b6bb3e80f96790dd31fe45d9182874fa index.html free.html demo v.html site_theme.js pdf_export.js oge_links.js mathjax-tex-mml-svg.js html2canvas.min.js jspdf.umd.min.js | tar -x -C preview-oge
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          root=Path('preview-oge')
+          meta='<meta name="robots" content="noindex, nofollow, noarchive">'
+          for p in root.glob('*.html'):
+           s=p.read_text()
+           if '<head>' in s:s=s.replace('<head>','<head>'+meta,1)
+           else:s=s.replace('<meta charset="utf-8">','<meta charset="utf-8">'+meta,1)
+           assert meta in s
+           if p.name=='index.html':
+            s=s.replace('<head>','<head><base href="../">',1)
+            for n in ('site_theme.js','pdf_export.js','oge_links.js'):
+             assert 'src="'+n+'"' in s
+             s=s.replace('src="'+n+'"','src="preview-oge/'+n+'"',1)
+            s=s.replace('href="free.html"','href="preview-oge/free.html"',1)
+            s=s.replace('<title>Генератор вариантов','<title>Проверка · Генератор вариантов',1)
+            s=s.replace('Доступ к генератору ОГЭ</h2>','ОГЭ · Тестовая версия</h2>',1)
+            s=s.replace('src="mathjax-tex-mml-svg.js"','src="/preview-oge/mathjax-tex-mml-svg.js"')
+           p.write_text(s)
+          PY
+          git add preview-oge
+          git diff --cached --exit-code -- . ':!preview-oge'
+          git diff --cached --stat
+          pip -q install playwright pypdf
+          python -m playwright install chromium --only-shell >/dev/null
+          python -m http.server 8800 >/tmp/serve.log 2>&1 &
+          
+          python -u - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          from pypdf import PdfReader
+          import re
+          url='http://127.0.0.1:8800/preview-oge/'
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(args=['--no-sandbox'])
+           def page():
+            t=b.new_page()
+            t.on('pageerror',lambda e: print('JS',str(e)[:150],flush=True))
+            t.on('dialog',lambda d:(print('dialog',d.message[:190],flush=True),d.dismiss()))
+            return t
+           gate=page()
+           gate.goto(url)
+           assert gate.locator('#passwordGate').is_visible()
+           assert 'noindex' in gate.locator('meta[name=robots]').get_attribute('content')
+           gate.locator('a[href="preview-oge/free.html"]').click()
+           gate.wait_for_selector('details ol li',state='attached',timeout=30000)
+           assert gate.locator('details ol li').count()==25
+           print('Free OK',gate.url)
+           gate.close()
+           t=page()
+           src=Path('preview-oge/index.html').read_text()
+           k=re.search(r"var SESSION_STORAGE_KEY = '([^']+)'",src)[1]
+           h=re.search(r'var PASSWORD_HASH = (\d+)',src)[1]
+           t.add_init_script(f"sessionStorage.setItem('{k}','{h}')")
+           t.goto(url,timeout=90000)
+           t.wait_for_selector('.oge-fast-btn:not(:disabled)',timeout=60000)
+           print('ready',flush=True)
+           for mode in ['full','manual']:
+            if mode=='manual':
+             t.evaluate("""()=>{for(const n of [6,12,15,20]){const e=document.getElementById('count-task'+n)||document.getElementById('count-'+n);e.value=1;e.dispatchEvent(new Event('input'))}document.getElementById('oge-manual-count').value=3}""")
+            else:t.fill('#oge-variant-count','2')
+            t.evaluate("m=>safeGenerateVariant(null,m)",mode)
+            t.wait_for_function('!window.ogeGenerationInProgress')
+            print(mode,t.evaluate("ogeVariantBatch.map(b=>ogeKeyTaskEntries(b.snapshot).map(t=>t.num))"),flush=True)
+            t.evaluate("ogeSelectVariant(1)")
+            t.evaluate("ogeLink()")
+            link=t.input_value('#oge-url')
+            print('URL size',len(link),flush=True)
+            t.evaluate("document.getElementById('oge-linkbox').close()")
+            u=page()
+            u.goto(link,timeout=90000)
+          
+            u.wait_for_selector('html.oge-interactive-ready',state='attached',timeout=30000)
+            assert '/preview-oge/' in link
+            u.close()
+            with t.expect_download(timeout=90000) as ev:t.evaluate("()=>{downloadPrintPDF('without')}")
+            print('PDF',len(PdfReader(ev.value.path()).pages))
+           b.close()
+          PY
+          git commit -qm 'Add unlisted noindex OGE preview in isolated subfolder'
+          git push origin HEAD
