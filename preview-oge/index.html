@@ -1060,8 +1060,9 @@
     flex-wrap:wrap;
 }
 .instruction-small-btn{
-    width:auto;
-    min-width:230px;
+    width:230px;
+    min-width:0;
+    max-width:100%;
     min-height:42px;
     display:inline-flex;
     align-items:center;
@@ -1083,6 +1084,15 @@
     transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
     user-select:none;
 }
+.instruction-actions-row .oge-version-pill{
+    cursor:default!important;
+    pointer-events:none;
+    color:#ffdfaa!important;
+    border-color:rgba(255,180,90,.52)!important;
+}
+html[data-site-theme=light] .instruction-actions-row .oge-version-pill{color:#925118!important;border-color:#c49b65!important}
+#ogeResumeFull[hidden]{display:none!important}
+#passwordGateForm.oge-resume-mode > :is(.password-gate-field-wrap,.password-gate-remember,.password-gate-note,.password-gate-error){display:none!important}
 .instruction-small-btn:hover{
     transform:translateY(-1px) scale(1.03);
     border-color:#ffb347;
@@ -1625,13 +1635,14 @@ body.auth-locked > *:not(#passwordGate) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
   else init();
 })();</script>
-<script defer src="preview-oge/site_theme.js"></script><script defer src="preview-oge/pdf_export.js"></script><script defer src="preview-oge/oge_links.js"></script><style>#passwordGate{overflow-y:auto;align-items:safe center}.password-gate-card{margin:auto}@media(max-width:650px){.instruction-actions-row>div:first-child{width:100%;text-align:center}}</style></head>
+<script defer src="preview-oge/site_theme.js"></script><script defer src="preview-oge/pdf_export.js"></script><script defer src="preview-oge/oge_links.js"></script><style>#passwordGate{overflow-y:auto;align-items:safe center}.password-gate-card{margin:auto}</style></head>
 <body class="auth-locked">
 
 <div id="passwordGate" role="dialog" aria-modal="true" aria-labelledby="passwordGateTitle">
     <form id="passwordGateForm" class="password-gate-card" autocomplete="off">
         <h2 id="passwordGateTitle" class="password-gate-title">ОГЭ · Тестовая версия</h2>
-        <div style="margin:10px auto 16px"><strong class="oge-access-date" style="display:inline-block;background:#ffdfaa;color:#382600;padding:7px 13px;border-radius:10px;font:700 15px/1.35 Arial,sans-serif">Доступ до 01.01.2028</strong></div><h3 class="password-gate-text" style="font-size:18px;font-weight:700;margin-bottom:10px">Выберите версию</h3><a class="password-gate-submit" style="display:block;text-decoration:none;margin-bottom:12px" href="preview-oge/free.html">Открыть бесплатную версию</a><p class="password-gate-text" style="margin-bottom:10px">Полная версия по паролю</p>
+        <div style="margin:10px auto 16px"><strong class="oge-access-date" style="display:inline-block;background:#ffdfaa;color:#382600;padding:7px 13px;border-radius:10px;font:700 15px/1.35 Arial,sans-serif">Доступ до 01.01.2028</strong></div><h3 class="password-gate-text" style="font-size:18px;font-weight:700;margin-bottom:10px">Выберите версию</h3><a class="password-gate-submit" style="display:block;text-decoration:none;margin-bottom:12px" href="preview-oge/free.html">Открыть бесплатную версию</a><p id="ogeFullLabel" class="password-gate-text" style="margin-bottom:10px">Полная версия по паролю</p>
+        <button id="ogeResumeFull" type="button" class="password-gate-submit" style="width:100%;padding:12px 16px" hidden>Открыть полную версию</button>
         <div class="password-gate-field-wrap">
             <div class="password-gate-inputbox">
                 <input
@@ -1711,6 +1722,13 @@ body.auth-locked > *:not(#passwordGate) {
     }
 
     function unlock(saveForCurrentSession, saveForThirtyDays){
+        try {
+            var url = new URL(location.href);
+            if (url.searchParams.get('start') === '1') {
+                url.searchParams.delete('start');
+                history.replaceState(history.state, '', url.href);
+            }
+        } catch(e) {}
         document.body.classList.remove('auth-locked');
         var gate = document.getElementById('passwordGate');
         if (gate) gate.remove();
@@ -1730,7 +1748,9 @@ body.auth-locked > *:not(#passwordGate) {
     }
 
     function initGate(){
-        if (alreadyUnlocked()) {
+        var showChoice = new URLSearchParams(location.search).get('start') === '1';
+        var remembered = alreadyUnlocked();
+        if (remembered && !showChoice) {
             unlock(false, false);
             return;
         }
@@ -1741,6 +1761,18 @@ body.auth-locked > *:not(#passwordGate) {
         var error = document.getElementById('passwordGateError');
         var eye = document.getElementById('passwordGateEye');
         if (!form || !input) return;
+        if (remembered && showChoice) {
+            var resume = document.getElementById('ogeResumeFull');
+            var fullLabel = document.getElementById('ogeFullLabel');
+            if (resume) {
+                form.classList.add('oge-resume-mode');
+                resume.hidden = false;
+                if (fullLabel) fullLabel.textContent = 'Полная версия — вход сохранён';
+                resume.addEventListener('click', function(){ unlock(false, false); });
+                setTimeout(function(){ resume.focus(); }, 80);
+                return;
+            }
+        }
 
         if (eye) {
             eye.addEventListener('click', function(){
@@ -1779,9 +1811,11 @@ body.auth-locked > *:not(#passwordGate) {
 <input type="checkbox" id="videoInstructionModalToggle">
 
 <div class="instruction-actions-wrap">
-    <div class="instruction-actions-row"><div style="margin-right:auto"><strong class="oge-access-date" style="display:inline-block;background:#ffdfaa;color:#382600;padding:7px 13px;border-radius:10px;font:700 15px/1.35 Arial,sans-serif">Доступ до 01.01.2028</strong></div>
+    <div class="instruction-actions-row">
+        <a class="instruction-small-btn" href="preview-oge/?start=1">← Выбор доступа</a>
+        <span class="instruction-small-btn oge-version-pill">Доступ до 01.01.2028</span>
         <label for="textInstructionModalToggle" class="instruction-small-btn">📘 Текстовая инструкция</label>
-        <label for="videoInstructionModalToggle" class="instruction-small-btn" role="button" tabindex="0">🎬 Видеоинструкция</label>
+        <label for="videoInstructionModalToggle" class="instruction-small-btn" role="button" tabindex="0">▶ Видеоинструкция</label>
     </div>
 </div>
 
