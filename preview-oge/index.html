@@ -1866,7 +1866,7 @@ body.auth-locked > *:not(#passwordGate) {
             <p>В превью кнопка <strong>«Заменить внутри типа»</strong> выбирает другой пример с новыми данными того же типа, а <strong>«Заменить тип»</strong> — другой отмеченный прототип этого номера. Остальные задания сохраняются. Замены сразу применяются к подборке: повторно нажимать «Сгенерировать» не нужно. Затем выберите нужную кнопку:</p>
             <ul>
                 <li><strong>«Интерактивный вариант»</strong> — ученик решает задания в браузере, вводит ответы, пользуется черновиком и получает результаты проверки. Удобно для самостоятельной работы и отдельных подборок.</li>
-                <li>Выберите «Скачать PDF» и укажите, нужны ли поля для решения.</li>
+                <li>Выберите «Файл для печати (PDF)» и укажите, нужны ли поля для решения.</li>
                 <li><strong>«Ключи (Ответы)»</strong> — отдельный файл с правильными ответами. Для нескольких полных вариантов ключи содержат ответы ко всем созданным вариантам.</li>
                 <li><strong>«Создать презентацию»</strong> — показ заданий на экране; можно выбрать оформление презентации.</li>
                 <li><strong>«Создать игру»</strong> — задания в игровых форматах: «Башня знаний», «Битва с боссом» и «Мотивационное послание». Для последнего можно выбрать готовую картинку или загрузить свою. Некоторые игры требуют определённого количества заданий.</li>
@@ -2112,14 +2112,14 @@ body.auth-locked > *:not(#passwordGate) {
         <div id="info-board"></div>
         
         <div id="btn-group" class="btn-group">
-            <button class="btn-dl" style="background:#087871" onclick="ogeLink()">Ссылка ученику</button>
-<dialog id="oge-linkbox" style="border:0;border-radius:20px;padding:24px;width:min(440px,80vw)"><h3 id="oge-note">Ссылка ученику · 21 день</h3><input readonly id="oge-url" style="width:100%;padding:10px;box-sizing:border-box" onclick="this.select()"><p><button class="btn-dl btn-html" onclick="navigator.clipboard.writeText(document.getElementById('oge-url').value)">Копировать</button> <button class="btn-dl btn-pdf" onclick="this.closest('dialog').close()">Закрыть</button></p></dialog>
-<button class="btn-dl btn-html"  onclick="downloadStudentHTML()">💻 Интерактивный вариант</button>
-            <button class="btn-dl btn-pdf" onclick="downloadPrintPDF()">Скачать PDF</button>
+            <button class="btn-dl btn-html" onclick="downloadStudentHTML()">💻 Интерактивный вариант</button>
+            <button class="btn-dl btn-pdf" onclick="downloadPrintPDF()">🖨️ Файл для печати (PDF)</button>
             <button class="btn-dl btn-ans" onclick="downloadAnswers()">🔑 Ключи (Ответы)</button>
-            <button class="btn-dl" style="background: #e65100;" onclick="openGameMenu()">🎮 Создать игру</button>
+            <button class="btn-dl" style="background: #2563eb;" onclick="openGameMenu()">🎮 Создать игру</button>
             <button class="btn-dl" style="background: #1976d2;" onclick="openPresentationMenu()">🎬 Создать презентацию</button>
+            <button type="button" class="btn-dl" style="background:#237c50;color:white;" onclick="ogeLink()">🔗 Ссылка для ученика</button>
         </div>
+        <dialog id="oge-linkbox" style="border:0;border-radius:20px;padding:24px;width:min(440px,80vw)"><h3 id="oge-note">Ссылка ученику · 21 день</h3><input readonly id="oge-url" style="width:100%;padding:10px;box-sizing:border-box" onclick="this.select()"><p><button class="btn-dl btn-html" onclick="navigator.clipboard.writeText(document.getElementById('oge-url').value)">Копировать</button> <button class="btn-dl btn-pdf" onclick="this.closest('dialog').close()">Закрыть</button></p></dialog>
         
         <div id="output-section"></div>
     </main>
