@@ -1269,7 +1269,7 @@ html[data-site-theme=light] .instruction-actions-row .oge-version-pill{color:#92
 body.auth-locked {
     overflow: hidden;
 }
-body.auth-locked > *:not(#passwordGate) {
+body.auth-locked > *:not(#passwordGate):not(.site-theme-switch) {
     display: none !important;
 }
 #passwordGate {
@@ -1638,14 +1638,58 @@ body.auth-locked > *:not(#passwordGate) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
   else init();
 })();</script>
-<script defer src="site_theme.js?v=20261221"></script><script defer src="pdf_export.js?v=20261221"></script><script>window.ogeVersion='f032abaf4752';</script><script defer src="oge_links.js?v=20261221"></script><style>#passwordGate{overflow-y:auto;align-items:safe center}.password-gate-card{margin:auto}</style></head>
+<script defer src="site_theme.js?v=20261221"></script><script defer src="pdf_export.js?v=20261221"></script><script>window.ogeVersion='f032abaf4752';</script><script defer src="oge_links.js?v=20261221"></script><style id="oge-start-screen-style">/* Экран выбора доступа — продолжение исходного тёмно-оранжевого оформления. */
+#passwordGate { flex-direction:column; align-items:stretch; justify-content:flex-start; overflow:auto; padding:18px 24px; }
+#passwordGate .gate-top-links { display:flex; justify-content:flex-end; gap:9px; flex-wrap:wrap; flex:none; }
+#passwordGate .gate-top-link { font-weight:600; font-size:13px; text-decoration:none; color:#ffe2a1; border:1px solid rgba(20,184,166,.65); border-radius:8px; padding:8px 13px; background:#153743; white-space:normal; }
+#passwordGate .gate-top-link:hover, #passwordGate .gate-option-outline:hover { background:#21525b; }
+#passwordGate .gate-center { display:flex; flex:1 0 auto; align-items:center; justify-content:center; flex-direction:column; gap:18px; padding:26px 0; width:100%; }
+#passwordGate .gate-main-title { font-size:clamp(1.45rem,3.7vw,2.3rem); line-height:1.2; color:#fbbf24; margin:0; font-weight:800; text-align:center; }
+#passwordGate .gate-main-subtitle { color:#c2c2c2; margin:-9px 0 3px; font-size:1rem; text-align:center; }
+#passwordGate .gate-option { display:block; width:100%; box-sizing:border-box; padding:13px 12px; border-radius:10px; font:700 1rem/1.35 'Segoe UI',Tahoma,Arial,sans-serif; text-decoration:none; text-align:center; cursor:pointer; transition:background .15s; }
+#passwordGate .gate-option-primary { color:#161616; background:#fbbf24; border:1px solid #fbbf24; }
+#passwordGate .gate-option-primary:hover { background:#ffe2a1; }
+#passwordGate .gate-option-outline { color:#ffe2a1; background:transparent; border:1px solid #fbbf24; }
+#passwordGate .gate-option-video { color:#ececec; background:#19323d; border:1px solid #897446; margin-top:16px; }
+#passwordGate .gate-option-video:hover { border-color:#fbbf24; }
+#passwordGate .gate-caption { font-size:.85rem; line-height:1.45; color:#c5c5c5; margin:7px 0 17px; }
+#passwordGate .gate-divider { border:0; height:1px; background:#526162; margin:17px 0; }
+#passwordGate .gate-back { color:#d0d0d0; background:none; border:0; font:inherit; font-size:.88rem; cursor:pointer; text-decoration:underline; text-underline-offset:3px; padding:10px 4px 0; }
+#passwordGate .gate-brand { text-align:center; color:#afafaf; font-size:.85rem; margin:0 0 4px; }
+#passwordGate form[hidden], #passwordGate section[hidden] { display:none!important; }
+#passwordGate a:focus-visible, #passwordGate button:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+@media(max-width:520px) { #passwordGate{padding:14px;} #passwordGate .gate-top-links{justify-content:center;} #passwordGate .gate-top-link{font-size:12px;padding:7px 9px;} #passwordGate .gate-center{padding:18px 0;} }
+#passwordGate .gate-top-links{padding-right:155px}
+#passwordGate .gate-option-primary{color:#161616}
+#passwordGate .gate-main-title{color:#fbbf24}
+#passwordGate .password-gate-card{margin:0;max-width:470px}
+#passwordGate .password-gate-title{color:#fbbf24}
+#passwordGate .gate-option-video{color:#f5e6ca}
+@media(max-width:800px){#passwordGate .gate-top-links{padding-right:0;justify-content:center;}}
+</style></head>
 <body class="auth-locked">
 
-<div id="passwordGate" role="dialog" aria-modal="true" aria-labelledby="passwordGateTitle">
-    <form id="passwordGateForm" class="password-gate-card" autocomplete="off">
-        <h2 id="passwordGateTitle" class="password-gate-title">ОГЭ · Генератор вариантов</h2>
-        <div style="margin:10px auto 16px"><strong class="oge-access-date" style="display:inline-block;background:#ffdfaa;color:#382600;padding:7px 13px;border-radius:10px;font:700 15px/1.35 Arial,sans-serif">Доступ до 01.01.2028</strong></div><h3 class="password-gate-text" style="font-size:18px;font-weight:700;margin-bottom:10px">Выберите версию</h3><a class="password-gate-submit" style="display:block;text-decoration:none;margin-bottom:12px" href="free.html">Открыть бесплатную версию</a><p id="ogeFullLabel" class="password-gate-text" style="margin-bottom:10px">Полная версия по паролю</p>
-        <button id="ogeResumeFull" type="button" class="password-gate-submit" style="width:100%;padding:12px 16px" hidden>Открыть полную версию</button>
+<div id="passwordGate" role="dialog" aria-modal="true" aria-labelledby="ogeAccessTitle">
+    <nav class="gate-top-links" aria-label="Другие генераторы">
+        <a class="gate-top-link" href="https://baza.sistema-math.ru/">ЕГЭ базовый ↗</a>
+        <a class="gate-top-link" href="https://prof.sistema-math.ru/">ЕГЭ профильный ↗</a>
+    </nav>
+    <div class="gate-center">
+        <h1 class="gate-main-title" id="ogeAccessTitle">ОГЭ. МАТЕМАТИКА</h1>
+        <p class="gate-main-subtitle">Генератор экзаменационных вариантов</p>
+        <section id="ogeChoicePanel" class="password-gate-card" aria-labelledby="ogeChoiceTitle">
+            <h2 id="ogeChoiceTitle" class="password-gate-title">Выберите формат доступа</h2>
+            <p class="password-gate-text">Подготовьте задания к уроку за несколько кликов.</p>
+            <a id="ogeFreeEntry" class="gate-option gate-option-primary" href="free.html">Открыть бесплатно</a>
+            <p class="gate-caption">Полные варианты ОГЭ 1–25 и просмотр ответов.</p>
+            <button id="ogeFullEntry" type="button" class="gate-option gate-option-outline">Войти в полную версию</button>
+            <p class="gate-caption" id="ogeFullCaption">Все возможности генератора доступны по паролю.<br>Доступ до 01.01.2028.</p>
+            
+        <a class="gate-option gate-option-video" href="oge_video_instruction.mp4" target="_blank" rel="noopener noreferrer">▶ Видеообзор полной версии</a>
+        </section>
+    <form id="passwordGateForm" class="password-gate-card" autocomplete="off" hidden>
+        <h2 id="passwordGateTitle" class="password-gate-title">Доступ к полной версии</h2>
+        <p class="password-gate-text">Введите пароль из письма, чтобы открыть все возможности генератора.</p>
         <div class="password-gate-field-wrap">
             <div class="password-gate-inputbox">
                 <input
@@ -1673,12 +1717,17 @@ body.auth-locked > *:not(#passwordGate) {
         </div>
         <label class="password-gate-remember">
             <input type="checkbox" id="passwordGateRemember">
-            <span>Запомнить пароль на этом устройстве на 30 дней</span>
+            <span>Запомнить вход на этом устройстве на 30 дней</span>
         </label>
         <div id="passwordGateError" class="password-gate-error" hidden>Пароль не подошёл. Проверьте ввод и попробуйте ещё раз.</div>
-        <div class="password-gate-note">Можно вводить в любом регистре. Лишние пробелы в начале и конце не учитываются.</div>
+        <div class="password-gate-note">При сохранённом входе полная версия открывается без повторного ввода пароля. Регистр и пробелы в пароле не учитываются.</div>
+        <hr class="gate-divider">
+        <p class="password-gate-text" style="margin-bottom:10px">У меня нет пароля</p>
+        <a id="ogePurchaseLink" class="gate-option gate-option-outline" href="https://payform.ru/mucTBDC/">Приобрести доступ</a>
+        <button type="button" class="gate-back" id="ogeBackToChoice">← Вернуться к выбору доступа</button>
     </form>
-</div>
+    </div>
+    <p class="gate-brand">Шкатулка математических интерактивов</p>
 </div>
 
 <script id="password-gate-script">
@@ -1763,19 +1812,28 @@ body.auth-locked > *:not(#passwordGate) {
         var remember = document.getElementById('passwordGateRemember');
         var error = document.getElementById('passwordGateError');
         var eye = document.getElementById('passwordGateEye');
-        if (!form || !input) return;
-        if (remembered && showChoice) {
-            var resume = document.getElementById('ogeResumeFull');
-            var fullLabel = document.getElementById('ogeFullLabel');
-            if (resume) {
-                form.classList.add('oge-resume-mode');
-                resume.hidden = false;
-                if (fullLabel) fullLabel.textContent = 'Полная версия — вход сохранён';
-                resume.addEventListener('click', function(){ unlock(false, false); });
-                setTimeout(function(){ resume.focus(); }, 80);
-                return;
-            }
+        var choice = document.getElementById('ogeChoicePanel');
+        var full = document.getElementById('ogeFullEntry');
+        var back = document.getElementById('ogeBackToChoice');
+        var caption = document.getElementById('ogeFullCaption');
+        if (!form || !input || !choice || !full || !back) return;
+        if (remembered) {
+            full.textContent = 'Открыть полную версию';
+            if (caption) caption.textContent = 'Вход сохранён. Доступ до 01.01.2028.';
         }
+        full.addEventListener('click', function(){
+            if (alreadyUnlocked()) { unlock(false, false); return; }
+            choice.hidden = true;
+            form.hidden = false;
+            input.focus();
+        });
+        back.addEventListener('click', function(){
+            form.hidden = true;
+            choice.hidden = false;
+            input.value = '';
+            if (error) error.hidden = true;
+            full.focus();
+        });
 
         if (eye) {
             eye.addEventListener('click', function(){
@@ -1803,7 +1861,6 @@ body.auth-locked > *:not(#passwordGate) {
             if (error) error.hidden = true;
         });
 
-        setTimeout(function(){ input.focus(); }, 80);
     }
 
     initGate();
