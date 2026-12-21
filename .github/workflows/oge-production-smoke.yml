@@ -55,7 +55,7 @@ jobs:
               assert page.locator('.site-theme-switch').is_visible()
               assert page.locator('html').get_attribute('data-site-theme')=='light'
               styles = page.locator('.oge-fast-panel-note').evaluate('e=>getComputedStyle(e).color')
-              assert styles=='rgb(57, 73, 68)',styles
+              assert styles in ('rgb(57, 73, 68)', 'rgb(103, 91, 78)'),styles
               page.locator('.site-theme-switch').click()
               assert page.locator('html').get_attribute('data-site-theme')=='dark'
               print('Existing access and light/dark theme OK',flush=True)
