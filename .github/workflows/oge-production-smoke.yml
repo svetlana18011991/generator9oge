@@ -1,0 +1,77 @@
+name: OGE production smoke test
+on:
+  push:
+    branches: [oge-release-check-20261221]
+    paths: ['.github/workflows/oge-production-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          pip -q install playwright
+          python -m playwright install chromium --only-shell >/dev/null
+          python -m http.server 8800 >/tmp/oge-server.log 2>&1 &
+          python -u - <<'PY'
+          from pathlib import Path
+          import re, json
+          from playwright.sync_api import sync_playwright
+          html = Path('index.html').read_text()
+          assert 'preview-oge/' not in html and 'ОГЭ · Тестовая версия' not in html
+          for p in ['free.html','v.html','oge_links.js','site_theme.js','pdf_export.js','html2canvas.min.js','jspdf.umd.min.js','mathjax-tex-mml-svg.js']:
+              assert Path(p).is_file(), p
+          assert all(Path(f'demo/{i}.json').is_file() for i in range(6))
+          print('Root release assets and paths OK', flush=True)
+          key = re.search(r"var SESSION_STORAGE_KEY = '([^']+)'", html)[1]
+          digest = re.search(r'var PASSWORD_HASH = (\d+)',html)[1]
+          base = 'http://127.0.0.1:8800/'
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(args=['--no-sandbox'])
+              def context():
+                  ctx = browser.new_context(viewport={'width':1500,'height':1000}, accept_downloads=True)
+                  ctx.route('https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js',lambda route:route.fulfill(path='vendor/mathjax/tex-mml-chtml.js',content_type='application/javascript'))
+                  return ctx
+              visitor = context()
+              guest = visitor.new_page()
+              guest.goto(base,wait_until='domcontentloaded',timeout=90000)
+              assert guest.locator('#passwordGate').is_visible()
+              assert guest.locator('a[href="free.html"]').is_visible()
+              assert '01.01.2028' in guest.locator('#passwordGate').inner_text()
+              print('Public access chooser OK', flush=True)
+              guest.goto(base+'free.html',wait_until='domcontentloaded',timeout=90000)
+              guest.wait_for_function("document.querySelector('#paper').innerText.length > 200 && document.querySelectorAll('ol li').length >= 19",timeout=90000)
+              assert guest.locator('a[href="./"]').is_visible()
+              print('Free variant and keys OK',flush=True)
+              teacher = context()
+              teacher.add_init_script("sessionStorage.setItem("+json.dumps(key)+","+json.dumps(digest)+"); localStorage.setItem('generator9oge.site-theme.v1','light')")
+              page = teacher.new_page()
+              page.goto(base,wait_until='domcontentloaded',timeout=90000)
+              page.wait_for_function("document.querySelector('.oge-fast-btn:not(:disabled)') && typeof window.ogeLink === 'function'",timeout=90000)
+              assert not page.locator('#passwordGate').count()
+              assert page.locator('.site-theme-switch').is_visible()
+              assert page.locator('html').get_attribute('data-site-theme')=='light'
+              styles = page.locator('.oge-fast-panel-note').evaluate('e=>getComputedStyle(e).color')
+              assert styles=='rgb(57, 73, 68)',styles
+              page.locator('.site-theme-switch').click()
+              assert page.locator('html').get_attribute('data-site-theme')=='dark'
+              print('Existing access and light/dark theme OK',flush=True)
+              page.locator('.oge-fast-btn').click(timeout=30000)
+              page.wait_for_function("window.ogeVariantSnapshot && document.querySelector('#btn-group').offsetWidth > 0",timeout=90000)
+              labels=page.locator('#btn-group > button').all_text_contents()
+              assert len(labels)==6 and 'Интерактивный вариант' in labels[0] and 'Файл для печати (PDF)' in labels[1] and 'Ключи' in labels[2] and 'Создать игру' in labels[3] and 'Создать презентацию' in labels[4] and 'Ссылка для ученика' in labels[5],labels
+              print('Full generation and six export actions in correct order OK',flush=True)
+              page.locator('#btn-group > button').last.click(timeout=30000)
+              page.wait_for_function("document.querySelector('#oge-linkbox').open && document.querySelector('#oge-url').value.includes('/v.html#')",timeout=30000)
+              link=page.locator('#oge-url').input_value()
+              assert link.startswith(base+'v.html#f032abaf4752.')
+              print('Generated root student link OK',flush=True)
+              student=visitor.new_page()
+              student.goto(link,wait_until='domcontentloaded',timeout=90000)
+              student.wait_for_function("!document.querySelector('#passwordGate') && !document.querySelector('#btn-group') && document.body.innerText.length > 200",timeout=120000)
+              print('Student link opened without teacher password and restored interactive variant OK',flush=True)
+              browser.close()
+          PY
