@@ -636,6 +636,9 @@
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
             }
+            .task-print-img .t18-source-figure img {
+                width:auto!important;height:auto!important;max-width:100%!important;margin:0 auto!important;
+            }
             .task-print-text img,
             .task-print-text svg {
                 display: block !important;
@@ -1060,8 +1063,9 @@
     flex-wrap:wrap;
 }
 .instruction-small-btn{
-    width:auto;
-    min-width:230px;
+    width:230px;
+    min-width:0;
+    max-width:100%;
     min-height:42px;
     display:inline-flex;
     align-items:center;
@@ -1083,6 +1087,15 @@
     transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
     user-select:none;
 }
+.instruction-actions-row .oge-version-pill{
+    cursor:default!important;
+    pointer-events:none;
+    color:#ffdfaa!important;
+    border-color:rgba(255,180,90,.52)!important;
+}
+html[data-site-theme=light] .instruction-actions-row .oge-version-pill{color:#925118!important;border-color:#c49b65!important}
+#ogeResumeFull[hidden]{display:none!important}
+#passwordGateForm.oge-resume-mode > :is(.password-gate-field-wrap,.password-gate-remember,.password-gate-note,.password-gate-error){display:none!important}
 .instruction-small-btn:hover{
     transform:translateY(-1px) scale(1.03);
     border-color:#ffb347;
@@ -1625,13 +1638,14 @@ body.auth-locked > *:not(#passwordGate) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
   else init();
 })();</script>
-</head>
+<script defer src="site_theme.js?v=20261221"></script><script defer src="pdf_export.js?v=20261221"></script><script>window.ogeVersion='f032abaf4752';</script><script defer src="oge_links.js?v=20261221"></script><style>#passwordGate{overflow-y:auto;align-items:safe center}.password-gate-card{margin:auto}</style></head>
 <body class="auth-locked">
 
 <div id="passwordGate" role="dialog" aria-modal="true" aria-labelledby="passwordGateTitle">
     <form id="passwordGateForm" class="password-gate-card" autocomplete="off">
-        <h2 id="passwordGateTitle" class="password-gate-title">Доступ к генератору ОГЭ</h2>
-        <p class="password-gate-text">Введите пароль из письма, чтобы открыть генератор.</p>
+        <h2 id="passwordGateTitle" class="password-gate-title">ОГЭ · Генератор вариантов</h2>
+        <div style="margin:10px auto 16px"><strong class="oge-access-date" style="display:inline-block;background:#ffdfaa;color:#382600;padding:7px 13px;border-radius:10px;font:700 15px/1.35 Arial,sans-serif">Доступ до 01.01.2028</strong></div><h3 class="password-gate-text" style="font-size:18px;font-weight:700;margin-bottom:10px">Выберите версию</h3><a class="password-gate-submit" style="display:block;text-decoration:none;margin-bottom:12px" href="free.html">Открыть бесплатную версию</a><p id="ogeFullLabel" class="password-gate-text" style="margin-bottom:10px">Полная версия по паролю</p>
+        <button id="ogeResumeFull" type="button" class="password-gate-submit" style="width:100%;padding:12px 16px" hidden>Открыть полную версию</button>
         <div class="password-gate-field-wrap">
             <div class="password-gate-inputbox">
                 <input
@@ -1711,6 +1725,13 @@ body.auth-locked > *:not(#passwordGate) {
     }
 
     function unlock(saveForCurrentSession, saveForThirtyDays){
+        try {
+            var url = new URL(location.href);
+            if (url.searchParams.get('start') === '1') {
+                url.searchParams.delete('start');
+                history.replaceState(history.state, '', url.href);
+            }
+        } catch(e) {}
         document.body.classList.remove('auth-locked');
         var gate = document.getElementById('passwordGate');
         if (gate) gate.remove();
@@ -1730,7 +1751,9 @@ body.auth-locked > *:not(#passwordGate) {
     }
 
     function initGate(){
-        if (alreadyUnlocked()) {
+        var showChoice = new URLSearchParams(location.search).get('start') === '1';
+        var remembered = alreadyUnlocked();
+        if (remembered && !showChoice) {
             unlock(false, false);
             return;
         }
@@ -1741,6 +1764,18 @@ body.auth-locked > *:not(#passwordGate) {
         var error = document.getElementById('passwordGateError');
         var eye = document.getElementById('passwordGateEye');
         if (!form || !input) return;
+        if (remembered && showChoice) {
+            var resume = document.getElementById('ogeResumeFull');
+            var fullLabel = document.getElementById('ogeFullLabel');
+            if (resume) {
+                form.classList.add('oge-resume-mode');
+                resume.hidden = false;
+                if (fullLabel) fullLabel.textContent = 'Полная версия — вход сохранён';
+                resume.addEventListener('click', function(){ unlock(false, false); });
+                setTimeout(function(){ resume.focus(); }, 80);
+                return;
+            }
+        }
 
         if (eye) {
             eye.addEventListener('click', function(){
@@ -1780,8 +1815,10 @@ body.auth-locked > *:not(#passwordGate) {
 
 <div class="instruction-actions-wrap">
     <div class="instruction-actions-row">
+        <a class="instruction-small-btn" href="./?start=1">← Выбор доступа</a>
+        <span class="instruction-small-btn oge-version-pill">Доступ до 01.01.2028</span>
         <label for="textInstructionModalToggle" class="instruction-small-btn">📘 Текстовая инструкция</label>
-        <label for="videoInstructionModalToggle" class="instruction-small-btn" role="button" tabindex="0">🎬 Видеоинструкция</label>
+        <label for="videoInstructionModalToggle" class="instruction-small-btn" role="button" tabindex="0">▶ Видеоинструкция</label>
     </div>
 </div>
 
@@ -1812,7 +1849,7 @@ body.auth-locked > *:not(#passwordGate) {
             <h3>4. Выборочная сборка — нижняя кнопка</h3>
             <p>Если нужны определённые номера, например несколько задач №7 или подборка по геометрии, пролистайте ниже и задайте количество кнопками <strong>«+»/«−»</strong> либо впишите число в поле. Кнопка <strong>«Настроить»</strong> позволяет оставить только нужные темы и прототипы (типы задач). Основные и дополнительные блоки настраиваются отдельно.</p>
             <p><strong>Задания 1–5</strong> имеют два режима: тренажёры по отдельным прототипам и <strong>«Комплекты по сюжетам»</strong>. В сюжетном блоке один комплект означает <strong>все пять связанных заданий</strong> с общим условием и рисунком. В начале стоит 0 комплектов; нажмите «+», чтобы добавить один. По умолчанию доступны все темы и сюжеты, а через «Настроить» можно ограничить их, например оставить только «Тропинки».</p>
-            <p>Следите за строкой <strong>«Набрано задач»</strong>. Кнопка <strong>«Сбросить набор»</strong> очищает выбранные количества и прежнюю генерацию. Кнопка <strong>«К генерации»</strong> переносит вас <strong>вниз, к «Сгенерировать выбранные задания»</strong>. Нажмите её после выбора: будет создана <strong>одна подборка</strong> именно из отмеченных заданий. Число полных вариантов из верхней панели на неё не влияет.</p>
+            <p>Следите за строкой <strong>«Набрано задач»</strong>. Кнопка <strong>«Сбросить набор»</strong> очищает выбранные количества и прежнюю генерацию. Кнопка <strong>«К генерации»</strong> переносит вас <strong>вниз, к «Создать варианты по выборке»</strong>. Нажмите её после выбора: будет создано указанное количество подборок именно из отмеченных заданий. Число полных вариантов из верхней панели на неё не влияет.</p>
 
             <p><strong>Задание №19 в полном варианте:</strong> генератор выбирает одну готовую тройку геометрических утверждений. Нужно прочитать все три утверждения и выбрать верные или неверные согласно формулировке вопроса; это одно задание №19. В выборочной сборке доступны отдельные настройки №19.</p>
 
@@ -1829,7 +1866,7 @@ body.auth-locked > *:not(#passwordGate) {
             <p>В превью кнопка <strong>«Заменить внутри типа»</strong> выбирает другой пример с новыми данными того же типа, а <strong>«Заменить тип»</strong> — другой отмеченный прототип этого номера. Остальные задания сохраняются. Замены сразу применяются к подборке: повторно нажимать «Сгенерировать» не нужно. Затем выберите нужную кнопку:</p>
             <ul>
                 <li><strong>«Интерактивный вариант»</strong> — ученик решает задания в браузере, вводит ответы, пользуется черновиком и получает результаты проверки. Удобно для самостоятельной работы и отдельных подборок.</li>
-                <li><strong>«Файл для печати (PDF)»</strong> — открывается документ и окно печати. Выберите <strong>«Сохранить в формате PDF»</strong> или принтер. Если окно печати не появилось, нажмите <strong>«Печать / сохранить PDF»</strong> над документом. Полные варианты печатаются на альбомных листах, а выборочные подборки — как обычный текстовый документ А4 в книжной ориентации, со стикерами, если они выбраны.</li>
+                <li>Выберите «Файл для печати (PDF)» и укажите, нужны ли поля для решения.</li>
                 <li><strong>«Ключи (Ответы)»</strong> — отдельный файл с правильными ответами. Для нескольких полных вариантов ключи содержат ответы ко всем созданным вариантам.</li>
                 <li><strong>«Создать презентацию»</strong> — показ заданий на экране; можно выбрать оформление презентации.</li>
                 <li><strong>«Создать игру»</strong> — задания в игровых форматах: «Башня знаний», «Битва с боссом» и «Мотивационное послание». Для последнего можно выбрать готовую картинку или загрузить свою. Некоторые игры требуют определённого количества заданий.</li>
@@ -1949,7 +1986,7 @@ body.auth-locked > *:not(#passwordGate) {
                 <input id="oge-variant-count" type="number" min="1" max="40" step="1" value="1" inputmode="numeric" onblur="ogeNormalizeVariantCount()" title="От 1 до 40 вариантов" aria-label="Количество вариантов">
                 <button type="button" class="btn-generate oge-fast-btn" disabled onclick="safeGenerateVariant(event,'full')">🎲 Сгенерировать полные варианты</button>
             </div>
-            <div class="oge-fast-manual-tip">Нужны только отдельные задания? Отметь их ниже и нажми «Сгенерировать выбранные задания» под настройками. Количество вариантов наверху действует <b>только для полных вариантов 1–25</b>. Выборочная сборка ниже создаётся в одном экземпляре.</div>
+            <div class="oge-fast-manual-tip">Нужны только отдельные задания? Отметь их ниже и нажми «Создать варианты по выборке» под настройками. Количество вариантов наверху действует <b>только для полных вариантов 1–25</b>. Количество подборок задаётся внизу.</div>
         </div>
 
         <div class="task-row">
@@ -2067,7 +2104,7 @@ body.auth-locked > *:not(#passwordGate) {
 
 <div id="generation-actions-anchor" style="scroll-margin-top:90px;"></div>
         <div class="oge-generation-row oge-manual-generation-row">
-          <button type="button" class="btn-generate oge-manual-btn" disabled onclick="safeGenerateVariant(event,'manual')">Сгенерировать выбранные задания</button>
+          <label style="display:block;margin:10px auto;font-weight:600">Вариантов по выборке <input type="number" id="oge-manual-count" min="1" max="40" value="1" style="width:72px;padding:8px"></label><button type="button" class="btn-generate oge-manual-btn" disabled onclick="safeGenerateVariant(event,'manual')">Создать варианты по выборке</button>
           <span class="oge-manual-hint">Собирает только отмеченные задания. Без выбора генерация не запускается. <a href="#oge-fast-variant-panel">Полный вариант 1–25 — наверху ↑</a></span>
         </div>
         <div id="oge-variant-switch" class="oge-variant-switch" style="display:none"></div>
@@ -2078,9 +2115,11 @@ body.auth-locked > *:not(#passwordGate) {
             <button class="btn-dl btn-html" onclick="downloadStudentHTML()">💻 Интерактивный вариант</button>
             <button class="btn-dl btn-pdf" onclick="downloadPrintPDF()">🖨️ Файл для печати (PDF)</button>
             <button class="btn-dl btn-ans" onclick="downloadAnswers()">🔑 Ключи (Ответы)</button>
-            <button class="btn-dl" style="background: #e65100;" onclick="openGameMenu()">🎮 Создать игру</button>
+            <button class="btn-dl" style="background: #2563eb;" onclick="openGameMenu()">🎮 Создать игру</button>
             <button class="btn-dl" style="background: #1976d2;" onclick="openPresentationMenu()">🎬 Создать презентацию</button>
+            <button type="button" class="btn-dl" style="background:#237c50;color:white;" onclick="ogeLink()">🔗 Ссылка для ученика</button>
         </div>
+        <dialog id="oge-linkbox" style="border:0;border-radius:20px;padding:24px;width:min(440px,80vw)"><h3 id="oge-note">Ссылка ученику · 21 день</h3><input readonly id="oge-url" style="width:100%;padding:10px;box-sizing:border-box" onclick="this.select()"><p><button class="btn-dl btn-html" onclick="navigator.clipboard.writeText(document.getElementById('oge-url').value)">Копировать</button> <button class="btn-dl btn-pdf" onclick="this.closest('dialog').close()">Закрыть</button></p></dialog>
         
         <div id="output-section"></div>
     </main>
@@ -4061,14 +4100,16 @@ body.auth-locked > *:not(#passwordGate) {
         const btn=event&&event.currentTarget?event.currentTarget:document.querySelector('.oge-fast-btn');
         const full=requestedMode==='full';
         // Число в верхней панели НИКОГДА не применяется к выборочной сборке.
-        const count=full ? ogeNormalizeVariantCount() : 1;
+        const manual=document.getElementById('oge-manual-count');
+        const count=full ? ogeNormalizeVariantCount() : Math.max(1,Math.min(40,Math.floor(+manual.value)||1));
+        if(!full)manual.value=count;
         // Полная сборка 1–25 запускается ТОЛЬКО верхней кнопкой.
         // Нижняя кнопка не должна запускать генерацию при пустом ручном выборе.
         if(!full && !ogeHasManualSelection()){
             alert('Для выборочной генерации сначала отметьте нужные задания. Для полного варианта 1–25 воспользуйтесь верхней кнопкой.');
             return;
         }
-        window.ogeGenerationInProgress=true;
+        window.ogeStartBatch(full,count);window.ogeGenerationInProgress=true;
         const generationButtons=document.querySelectorAll('.oge-fast-btn,.oge-manual-btn');
         generationButtons.forEach(button=>button.disabled=true);
         const finishGeneration=()=>{
@@ -4092,7 +4133,7 @@ body.auth-locked > *:not(#passwordGate) {
                     await window.ogeEnsureOfflineAssets();
                     if(btn)btn.textContent='Генерирую 1 из '+count+'…';
                 }
-                generateVariant({silent:count!==1,usageCounts:usage,autoFull:full,fullPrototypeDecks});
+                window.ogeDraw({silent:count!==1,usageCounts:usage,autoFull:full,fullPrototypeDecks});
                 if(!window.ogeVariantSnapshot || !window.ogeVariantSnapshot.length) throw Error('Не выбраны задания для генерации.');
                 if(full) {
                     const numbers=new Set();
@@ -6070,7 +6111,7 @@ body.auth-locked > *:not(#passwordGate) {
         }
     }
 
-    async function ogePrepareStudentHTML() {
+    async function ogePrepareStudentHTML(forLink=false) {
         let theme = document.getElementById("theme-select").value;
         let seasonalCSS;
         try { seasonalCSS = await getOgeSeasonalBackgroundCSS(theme); }
@@ -6454,7 +6495,36 @@ body.auth-locked > *:not(#passwordGate) {
                     '</div>' +
                 '</div>';
 
-            document.getElementById('res-box').style.display = 'block';
+            const box=document.getElementById('res-box');
+const save=document.createElement('button');
+save.textContent='Скачать карточку результатов';
+save.style.cssText='display:block;margin:20px auto;padding:14px 20px;font:bold 16px Arial;color:white;background:#096761;border:0;border-radius:12px;cursor:pointer';
+save.onclick=()=>{
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ canvas.width=1200;
+ const lines=[...box.querySelectorAll('tr')].map(tr=>[...tr.cells].map(c=>c.innerText.trim()));
+ ctx.font='23px Arial';
+ const widths=lines[0]?.length===4?[95,350,380,295]:[95,615,410];
+ const table=lines.map(row=>row.map((str,i)=>{
+ let parts=[''];
+ for(const ch of str){if(ctx.measureText(parts.at(-1)+ch).width>widths[i]-32)parts.push('');parts[parts.length-1]+=ch}
+ return parts;
+ }));
+ const heights=table.map(row=>Math.max(...row.map(a=>a.length))*31+26);
+ canvas.height=230+heights.reduce((s,n)=>s+n,0);
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,1200,canvas.height);
+ ctx.fillStyle='#075a56';ctx.font='bold 34px Arial';ctx.fillText('ОГЭ  /  Математика',40,60);
+ ctx.font='24px Arial';ctx.fillText('Время выполнения  '+totalElapsedLabel,740,58);
+ ctx.fillStyle='#173c46';ctx.fillText('Верно   '+correctCount+'        Неверно   '+wrongCount+'        Пропущено   '+emptyCount+'        Всего   '+total,40,120);
+ let y=158;
+ table.forEach((row,i)=>{
+ ctx.fillStyle=i===0?'#096761':i%2?'#edf6f5':'#fff';ctx.fillRect(40,y,1120,heights[i]);ctx.fillStyle=i?'#143d43':'white';ctx.font='23px Arial';
+ let x=54;row.forEach((a,j)=>{a.forEach((line,k)=>ctx.fillText(line,x,y+34+k*31,widths[j]-24));x+=widths[j]});y+=heights[i]
+ });
+ ctx.fillStyle='#497174';ctx.fillText('Шкатулка математических интерактивов',40,y+45);
+ canvas.toBlob(blob=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ОГЭ_результаты.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)});
+};
+box.append(save);document.getElementById('res-box').style.display = 'block';
             document.getElementById('res-box').style.textAlign = 'left';
             document.getElementById('res-box').style.fontWeight = 'normal';
             document.getElementById('btn-check').style.display = 'none';
@@ -6470,7 +6540,7 @@ body.auth-locked > *:not(#passwordGate) {
         html = window.injectReferenceHelpIntoHtml(html, 'interactive');
         if (window.ogePackSharedImages) html = window.ogePackSharedImages(html, {staticImagesIn: '.paper'});
         let blob = new Blob([html], {type:"text/html;charset=utf-8"});
-        await downloadBlobSafely(blob, "Интерактивный_вариант.html");
+        if(forLink)return blob;await downloadBlobSafely(blob, "Интерактивный_вариант.html");
     }
 
     function ogeBatchPrintData() {
@@ -6845,7 +6915,7 @@ html,body{margin:0!important;padding:0!important;background:#fff!important;color
 .oge-manual-collection .task-print-flex:has(.sticker-print):has(.task-print-img){gap:1.5mm!important;}
 .oge-manual-collection .task-print-flex:has(.sticker-print) .task-print-img{flex:0 0 41mm!important;max-width:41mm!important;min-width:35mm!important;display:block!important;}
 .oge-manual-collection .task-print-img .t18-source-figure{display:block!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;line-height:0!important;}
-.oge-manual-collection .task-print-img .t18-source-figure img{display:block!important;width:100%!important;max-height:52mm!important;opacity:1!important;visibility:visible!important;object-fit:contain!important;}
+.oge-manual-collection .task-print-img .t18-source-figure img{display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:52mm!important;margin:0 auto!important;opacity:1!important;visibility:visible!important;object-fit:contain!important;}
 
 .oge-manual-collection img,.oge-manual-collection svg{max-width:100%;height:auto;}
 .oge-manual-collection .sticker-print{flex:0 0 22mm!important;width:22mm!important;max-width:22mm!important;margin:0 0 0 1mm!important;position:static!important;transform:none!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;break-inside:avoid!important;}
@@ -6879,20 +6949,7 @@ html,body{margin:0!important;padding:0!important;background:#fff!important;color
             const helper = '<script>' + OGE_MATH_NO_SPLIT_SCRIPT + '<\/script>';
             html = html.replace(/<\/head>/i, helper + '</head>');
         }
-        const blob = new Blob([html], {type:'text/html;charset=utf-8'});
-        const url = URL.createObjectURL(blob);
-        const anchor = document.createElement('a');
-        anchor.href = url;
-        anchor.download = filename;
-        anchor.style.display = 'none';
-        document.body.appendChild(anchor);
-        try { anchor.click(); }
-        finally {
-            anchor.remove();
-            // Не освобождать URL мгновенно: Edge/Chrome нужен запас
-            // времени для завершения загрузки большого файла.
-            setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
-        }
+        return window.egeDownloadReadyPrintPdf(html,filename);
     }
     function ogePrintToolsHTML() {
         return `<style>
@@ -7034,7 +7091,7 @@ html,body{margin:0!important;padding:0!important;background:#fff!important;color
                 }, function(error){ clearTimeout(timer); reject(error); });
             });
         }
-        function fail(message, error) {
+        function fail(message, error) {window.__egePDFError=message;
             console.error('Подготовка печати', error);
             status.textContent = message;
             status.setAttribute('data-error', '');
@@ -7075,7 +7132,7 @@ html,body{margin:0!important;padding:0!important;background:#fff!important;color
                 fail('Не удалось загрузить формулы или рисунки. Проверьте подключение к интернету и нажмите «Повторить подготовку».', error);
                 return;
             }
-            try { if (paginate) paginate(); addPrintableGridLines(); fitPrintableGridLines(); }
+            try { if (paginate) paginate(); addPrintableGridLines(); fitPrintableGridLines(); window.__egePDFReady=true; }
             catch (error) {
                 fail('Не удалось разместить задания на листах. Вернитесь в генератор и попробуйте заменить задание или уменьшить подборку.', error);
                 return;
@@ -7125,7 +7182,7 @@ html,body{margin:0!important;padding:0!important;background:#fff!important;color
             macros:{tg:'\\operatorname{tg}',ctg:'\\operatorname{ctg}',arctg:'\\operatorname{arctg}',arcctg:'\\operatorname{arcctg}'}}};
         const html=`<!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><title>ОГЭ · подборка для печати</title>
-<base href="https://svetlana18011991.github.io/generator9oge/">
+<base href="${new URL(".",location.href).href}">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
 <script>window.MathJax=${JSON.stringify(config)};${window.SCRIPT_END}
 <script id="oge-print-mathjax" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">${window.SCRIPT_END}
@@ -7371,6 +7428,11 @@ html,body{margin:0!important;padding:0!important;background:#fff!important;color
                 max-height:52mm !important;
                 object-fit:contain !important;
                 margin:0 !important;
+            }
+            /* Клетчатый чертёж №18: реальные пропорции, а не width:100% с отдельным ограничением высоты. */
+            .print-page .task-print-img .t18-source-figure img,
+            .print-page .oge-image-grid-print .oge-image-grid-figure .t18-source-figure img {
+                width:auto!important;height:auto!important;max-width:100%!important;object-fit:contain!important;margin:0 auto!important;
             }
             .print-page .oge-image-grid-print .oge-image-grid-solution {
                 flex:1 1 0 !important;
@@ -7621,9 +7683,9 @@ ${window.SCRIPT_END}
         const withSolutions=solutionMode==='with';
         const batchEntry=Array.isArray(window.ogeVariantBatch) && window.ogeVariantBatch.length ? window.ogeVariantBatch[0] : null;
         const isManual=(batchEntry ? batchEntry.mode : window.ogeGenerationMode)==='manual';
-        if(isManual){ ogeDownloadManualPrintLikeEGE(withSolutions); return; }
-        const pages=isManual ? ogeBuildManualPrintHTML() : buildOgeBatchPrintHTML(withSolutions);
-        const manualCSS=isManual ? ogeManualPrintCSS() : '';
+        
+        const pages=buildOgeBatchPrintHTML(withSolutions);
+        const manualCSS='';
         // Сериализация сохраняет обратные слеши разделителей в скачанном HTML.
         const printMathJaxConfig = {
             tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
@@ -7632,9 +7694,9 @@ ${window.SCRIPT_END}
         };
         const printHtml = `<!DOCTYPE html>
 <html lang="ru"><head><meta charset="UTF-8"><title>${isManual ? 'ОГЭ · подборка заданий для печати' : 'ОГЭ · варианты для печати'}</title>
-<base href="https://svetlana18011991.github.io/generator9oge/">
+<base href="${new URL(".",location.href).href}">
 <script>window.MathJax=${JSON.stringify(printMathJaxConfig)};${window.SCRIPT_END}
-${ogeOfflineMathJaxHTML()}
+${'<script id="oge-print-mathjax" defer src="/mathjax-tex-mml-svg.js">'+window.SCRIPT_END}
 <style>
 @page{size:A4 landscape;margin:9mm 10mm 9mm 10mm;}
 *{box-sizing:border-box;}
@@ -7756,6 +7818,9 @@ html,body{margin:0;padding:0;color:#111;background:#fff;font-family:"Times New R
 .oge-exam-geometry .oge-exam-diagram{margin:0;}
 .oge-exam-geometry .oge-exam-diagram img,.oge-exam-geometry .oge-exam-diagram svg{max-height:30mm;}
 .oge-exam-task svg,.oge-exam-intro svg,.oge-exam-task img,.oge-exam-intro img{max-width:100%;height:auto;object-fit:contain;}
+/* №18: масштабируем обе оси пропорционально. html2canvas не гарантирует object-fit
+   при одновременных width:100% и max-height; квадратная сетка должна остаться квадратной. */
+.oge-exam-task[data-exam-task="18"] .oge-exam-diagram :is(img,svg),.oge-exam-task[data-exam-task="18"] .t18-source-figure img{display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:30mm!important;object-fit:contain!important;margin:0 auto!important;}
 .oge-exam-intro img,.oge-exam-intro svg{display:block;max-width:100%!important;max-height:var(--oge-intro-image-max,42mm)!important;width:auto!important;height:auto!important;margin:1mm auto!important;object-fit:contain;}
 .oge-exam-intro .practice-figure-card{margin:1mm 0!important;padding:0!important;}
 .oge-exam-full-variant .oge-exam-intro-locked{break-inside:avoid;page-break-inside:avoid;}
@@ -8150,7 +8215,7 @@ ${window.SCRIPT_END}
             <meta name="viewport" content="width=device-width, initial-scale=1">
             <title>${title}</title>
             <script>window.MathJax=${JSON.stringify(mathjaxConfig)};${window.SCRIPT_END}
-            ${mathAnswers ? ogeOfflineMathJaxHTML() : ''}
+            ${mathAnswers ? '<script id="oge-print-mathjax" defer src="/mathjax-tex-mml-svg.js">'+window.SCRIPT_END : ''}
             <style>
                 *{box-sizing:border-box}
                 body{font-family:Arial,Helvetica,sans-serif;max-width:1180px;margin:0 auto;padding:22px 25px;color:#1b2938;background:#fff}
@@ -8185,7 +8250,7 @@ ${window.SCRIPT_END}
                 <p class="key-subtitle">${variants.length} ${full ? 'полных вариантов (задания 1–25)' : 'подборок'} · ${taskKeys.length} заданий в таблице</p>
                 ${tableSections}${note}
             </body></html>`;
-        downloadBlobSafely(new Blob([html], {type:'text/html;charset=utf-8'}),
+        window.egeDownloadReadyPrintPdf(html,
             `${full ? 'Ключи_варианты' : 'Ключи_подборки'}_${variants.length}.html`);
     }
 
