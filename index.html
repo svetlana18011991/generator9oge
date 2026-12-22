@@ -7844,11 +7844,11 @@ html,body{margin:0;padding:0;color:#111;background:#fff;font-family:"Times New R
 .oge-exam-task[data-exam-task="5"] .oge-exam-diagram :is(img,svg){width:100%;max-height:28mm;object-fit:contain;}
 .oge-exam-task:has(.oge-exam-diagram)::after{content:"";display:block;clear:both;}
 /* Подборки «Тарифы»: читаемые деления и подписи графика, без изменения пропорций. */
-.oge-exam-tariff .oge-exam-diagram,
-.oge-exam-tariff .oge-print-scenario-plan{float:none!important;display:block!important;width:min(100%,100mm)!important;max-width:100%!important;margin:2mm auto!important;}
-.oge-exam-tariff .oge-exam-diagram :is(img,svg),
-.oge-exam-tariff .oge-print-scenario-plan :is(img,svg),
-.oge-exam-tariff img.practice-tariff-plot{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;margin:0 auto!important;object-fit:contain!important;}
+.oge-exam-flow-unit.oge-exam-tariff .oge-exam-diagram,
+.oge-exam-flow-unit.oge-exam-tariff .oge-print-scenario-plan{float:none!important;display:block!important;width:min(100%,100mm)!important;max-width:100%!important;margin:2mm auto!important;}
+.oge-exam-flow-unit.oge-exam-tariff .oge-exam-diagram :is(img,svg),
+.oge-exam-flow-unit.oge-exam-tariff .oge-print-scenario-plan :is(img,svg),
+.oge-exam-flow-unit.oge-exam-tariff img.practice-tariff-plot{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;margin:0 auto!important;object-fit:contain!important;}
 /* ТОЛЬКО полный вариант 1–25: собственный рисунок печи у №5
    стоит слева в начале условия; текст обтекает его справа и ниже.
    Не влияет на подборки, другие рисунки или интерактивный режим. */
