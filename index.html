@@ -11,7 +11,7 @@
     </style>
     <title>Генератор вариантов — ОГЭ по математике</title>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, loader: { paths: { mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5' } }, chtml: { fontURL: new URL('vendor/mathjax/fonts/woff-v2', document.baseURI).href } };</script>
-    <script defer src="vendor/mathjax/tex-mml-chtml.js?v=3.2.2-local-1"></script>
+    <script>if(location.hash.startsWith('#student=')){delete window.MathJax;}else{document.write('<script defer src="vendor/mathjax/tex-mml-chtml.js?v=3.2.2-local-1"><\/script>');}</script>
     
     <script>window.database = {};</script>
     <!-- Задания 1–5: каталоги и 24 комплекта по рабочей тетради Быковой С. (2026). -->
@@ -1645,7 +1645,7 @@ body.auth-locked > *:not(#passwordGate) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
   else init();
 })();</script>
-<script defer src="site_theme.js?v=20261221"></script><script defer src="pdf_export.js?v=20261221"></script><script>window.ogeVersion='f032abaf4752';</script><script defer src="oge_links.js?v=20261222-student-opening"></script><style id="oge-entry-layout">
+<script defer src="site_theme.js?v=20261221"></script><script defer src="pdf_export.js?v=20261221"></script><script>window.ogeVersion='f032abaf4752';</script><script defer src="oge_links.js?v=20261222-student-fast"></script><style id="oge-entry-layout">
 #passwordGate{flex-direction:column;align-items:stretch;justify-content:flex-start;overflow:auto;padding:18px 24px}
 #passwordGate .gate-top-links{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;flex:none;padding-right:160px}
 #passwordGate .gate-top-link{font-weight:600;font-size:13px;text-decoration:none;color:#ffd69c;border:1px solid rgba(255,140,0,.65);border-radius:8px;padding:8px 13px;background:#19394c;white-space:normal}
@@ -1670,7 +1670,8 @@ html[data-site-theme=light] #passwordGate .gate-access-date{color:#925118}
 @media(max-width:520px){#passwordGate{padding:14px}#passwordGate .gate-top-link{font-size:12px;padding:7px 9px}#passwordGate .gate-center{padding:18px 0}}
 </style></head>
 <body class="auth-locked">
-<div id="oge-student-status" role="status" aria-live="polite">Открываем задания…<small>Подготавливаем тренировочный вариант</small></div>
+<div id="oge-student-status" role="status" aria-live="polite">Открываем задания…<small>Загружаем необходимые материалы</small></div>
+<script>if(location.hash.startsWith('#student='))setTimeout(function(){var el=document.querySelector('#oge-student-status small');if(el)el.textContent='Загрузка занимает больше времени, чем обычно. Проверьте подключение к интернету или обновите страницу.';},25000);</script>
 
 <div id="passwordGate" role="dialog" aria-modal="true" aria-labelledby="ogeAccessTitle">
     <nav class="gate-top-links" aria-label="Другие генераторы">
@@ -3693,7 +3694,7 @@ html[data-site-theme=light] #passwordGate .gate-access-date{color:#925118}
         else syncPracticeScenarioCount();
         if (typeof setPracticeMode === 'function') setPracticeMode('trainer');
         updateTaskTotal();
-        if (window.MathJax) {
+        if (window.MathJax?.typesetPromise && !location.hash.startsWith('#student=')) {
             MathJax.typesetPromise([container]).catch(err => console.log(err.message));
         }
     });
@@ -5331,7 +5332,7 @@ html[data-site-theme=light] #passwordGate .gate-access-date{color:#925118}
         if (window.ogeCompactEmbeddedImages) currentInteractiveHTML = window.ogeCompactEmbeddedImages(currentInteractiveHTML);
         window.ogeVariantSnapshot = hasContent ? snapshotBuilt : null;
         window.ogePrintableGroups = printGroups;
-        if (hasContent && !options.silent) {
+        if (hasContent && !options.silent && !location.hash.startsWith('#student=')) {
             document.getElementById('output-section').style.display = 'block';
             document.getElementById('btn-group').style.display = 'flex';
             renderPreview();
@@ -5974,6 +5975,7 @@ html[data-site-theme=light] #passwordGate .gate-access-date{color:#925118}
     }
 
     function ogePrefetchReferenceAssets() {
+        if (location.hash.startsWith('#student=')) return;
         if (ogeReferenceAssetsReady() || ogeReferenceAssetsLoad || ogeReferencePrefetchScheduled) return;
         ogeReferencePrefetchScheduled = true;
         const prepare = () => {
@@ -5986,7 +5988,7 @@ html[data-site-theme=light] #passwordGate .gate-access-date{color:#925118}
     window.OGE_REFERENCE_ALGEBRA_DATA = OGE_REFERENCE_PLACEHOLDERS.algebra;
     window.OGE_REFERENCE_GEOMETRY_DATA = OGE_REFERENCE_PLACEHOLDERS.geometry;
 
-    window.injectReferenceHelpIntoHtml = function(html, mode) {
+    window.injectReferenceHelpIntoHtml = function(html, mode, online = false) {
         try {
             if (!html || /exam-ref-help-btn/.test(String(html))) return html;
             const accent = (mode === 'game') ? '#ff8c00' : '#003399';
@@ -5994,6 +5996,7 @@ html[data-site-theme=light] #passwordGate .gate-access-date{color:#925118}
             const algebra = window.OGE_REFERENCE_ALGEBRA_DATA;
             const geometry = window.OGE_REFERENCE_GEOMETRY_DATA;
             const scriptClose = '<' + '/scr' + 'ipt>';
+            const referenceUrl = online ? new URL('reference_assets_webp.js?v=20261114-lossless-1', document.baseURI).href : '';
             const injection = `
 <style id="exam-ref-help-style">
 #exam-ref-help-btn{position:fixed;right:18px;bottom:18px;z-index:99999;min-height:47px;padding:6px 14px 6px 7px;border:1px solid ${accent};border-radius:999px;background:#123247;color:#f7fbff;font:600 14px/1 Arial,sans-serif;letter-spacing:.15px;cursor:pointer;box-shadow:${buttonShadow};display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;}
@@ -6041,7 +6044,24 @@ html[data-site-theme=light] #passwordGate .gate-access-date{color:#925118}
   var modal = document.getElementById('exam-ref-help-modal');
   var closeBtn = document.getElementById('exam-ref-help-close');
   if (!btn || !modal || !closeBtn) return;
-  function openRef(){ modal.style.display='flex'; if(window.MathJax && MathJax.typesetPromise){ MathJax.typesetPromise([modal]).catch(function(){}); } }
+  var referenceUrl = ${JSON.stringify(referenceUrl)};
+   var referenceJob = null;
+   function openRef(){
+     modal.style.display='flex';
+     if(referenceUrl && !referenceJob){
+       var images=modal.querySelectorAll('.exam-ref-sheet img');
+       if(images.length===2 && !images[0].src.includes('#oge-reference-')){referenceJob=true;}
+       else if(images.length===2){
+         var note=document.createElement('p');note.textContent='Загружаем справочные материалы…';modal.querySelector('.exam-ref-box').appendChild(note);
+         var script=document.createElement('script');script.src=referenceUrl;
+         referenceJob=true;
+         function failed(){referenceJob=null;note.textContent='Не удалось загрузить справку. Закройте и откройте её снова.';script.remove();}
+         script.onload=function(){if(!window.OGE_REFERENCE_ALGEBRA_DATA||!window.OGE_REFERENCE_GEOMETRY_DATA){failed();return;}images[0].src=window.OGE_REFERENCE_ALGEBRA_DATA;images[1].src=window.OGE_REFERENCE_GEOMETRY_DATA;note.remove();};
+         script.onerror=failed;document.head.appendChild(script);
+       }
+     }
+     if(window.MathJax && MathJax.typesetPromise){ MathJax.typesetPromise([modal]).catch(function(){}); }
+   }
   function closeRef(){ modal.style.display='none'; }
   btn.addEventListener('click', function(e){ e.stopPropagation(); openRef(); });
   closeBtn.addEventListener('click', function(){ closeRef(); });
@@ -6590,7 +6610,7 @@ box.append(save);document.getElementById('res-box').style.display = 'block';
 </body>
 </html>`;
 
-        html = window.injectReferenceHelpIntoHtml(html, 'interactive');
+        html = window.injectReferenceHelpIntoHtml(html, 'interactive', forLink);
         if (window.ogePackSharedImages) html = window.ogePackSharedImages(html, {staticImagesIn: '.paper'});
         let blob = new Blob([html], {type:"text/html;charset=utf-8"});
         if(forLink)return blob;await downloadBlobSafely(blob, "Интерактивный_вариант.html");

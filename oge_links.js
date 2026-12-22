@@ -52,14 +52,18 @@ async function replay(token){
  window.ogeScenarioFiltersCustomized=!!a.custom;
  window.ogeGenerationMode=a.full?'full':'manual';
  const usageCounts=new Map(),fullPrototypeDecks=a.full?new Map():null;
- window.ogeVariantBatch=[];
+ window.ogeVariantBatch=[];window.ogeActiveVariantIndex=0;
  for(let i=0;i<a.count;i++){
- run(a.seeds[i],()=>generateVariant({silent:a.count!==1,usageCounts,autoFull:!!a.full,fullPrototypeDecks}));
+ run(a.seeds[i],()=>generateVariant({silent:true,usageCounts,autoFull:!!a.full,fullPrototypeDecks}));
  window.ogeVariantBatch.push(ogeBuildBatchEntry());ogeRecordUsage(window.ogeVariantSnapshot,usageCounts)
  }
  for(const [k,b,i,m,n] of a.edits){ogeSelectVariant(k);run(n,()=>replace(b,i,m))}
- ogeSelectVariant(a.index);
+ // The last generated variant is already current; do not generate it twice.
+ if(a.edits.length || a.index!==a.count-1)ogeSelectVariant(a.index);
+ window.ogeActiveVariantIndex=a.index;
+ if(digest()!==a.hash)ogeSelectVariant(a.index);
  if(digest()!==a.hash)throw Error('Не удалось восстановить именно этот вариант. Попросите учителя прислать файл.');
+ studentStatus('Подготавливаем формулы и чертежи…');
  const blob=await ogePrepareStudentHTML(true);
  if(!blob)throw Error('Не удалось открыть задания');
  const html=await blob.text();
@@ -84,6 +88,7 @@ async function openStudent(){
  studentStatus('Открываем задания…');
  try{
   await whenReady();
+  studentStatus('Восстанавливаем ваш вариант…');
   await replay(token);
  }catch(e){
   console.error('Ученическая ссылка:',e);
