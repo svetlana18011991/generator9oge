@@ -6724,15 +6724,17 @@ box.append(save);document.getElementById('res-box').style.display = 'block';
            +'<div class="oge-exam-statement"><strong class="oge-exam-task-name">Задание '+num+'.</strong> '
            +stickerHtml+body+'</div>'+graph+writingArea+answerLine+'</section>';
     }
-    function ogePrintArrayToEntries(group, startNum, trueNumbers) {
+    function ogePrintArrayToEntries(group, startNum, trueNumbers, scenarioMetadata) {
         const raw=Array.isArray(group)?group:[];
         const items=[];
         let common='';
         raw.forEach((fragment,i)=>{
             const num=Array.isArray(trueNumbers) && trueNumbers[i] >= 1 ? Number(trueNumbers[i]) : startNum+i;
-            if(i===0){common=ogePrintCommonFromFragment(fragment);}
+            const scenario=scenarioMetadata?.[i] || null;
+            const ownCommon=(i===0 || scenario?.taskNumber===1)?ogePrintCommonFromFragment(fragment):'';
+            if(i===0)common=ownCommon;
             const rendered=ogePrintRenderTask(fragment,num,false);
-            if(rendered){items.push({num,html:rendered});}
+            if(rendered){items.push({num,html:rendered,scenario,common:ownCommon});}
         });
         return {items,common};
     }
@@ -6774,6 +6776,7 @@ box.append(save);document.getElementById('res-box').style.display = 'block';
             // Сохраняем точные номера задач из сохранённой подборки — при выборочной
             // генерации нельзя подменять номер условной позицией внутри диапазона.
             const numbers={'1-5':[],'6-14':[],'15-25':[]};
+            const scenarioMetadata=[];
             (entry.snapshot||window.ogeVariantSnapshot||[]).forEach(block=>{
                 (block.tasks||[]).forEach(task=>{
                     const code=Number(block.kind==='practice'?
@@ -6782,14 +6785,25 @@ box.append(save);document.getElementById('res-box').style.display = 'block';
                     if(code>=1&&code<=25){
                         const key=code<=5?'1-5':code<=14?'6-14':'15-25';
                         numbers[key].push(code);
+                        if(key==='1-5')scenarioMetadata.push(task.__ogeScenarioMeta || null);
                     }
                 });
             });
-            const p1=ogePrintArrayToEntries(groups['1-5'],1,numbers['1-5']);
+            const p1=ogePrintArrayToEntries(groups['1-5'],1,numbers['1-5'],scenarioMetadata);
             const p2=ogePrintArrayToEntries(groups['6-14'],6,numbers['6-14']);
             const p3=ogePrintArrayToEntries(groups['15-25'],15,numbers['15-25']);
             const p1IsFull=[1,2,3,4,5].every(n=>p1.items.some(t=>t.num===n));
-            const tasks=[...p1.items,...p2.items,...p3.items].sort((a,b)=>a.num-b.num);
+            // Независимые задания сортируются по номеру, связанные пятёрки — по комплекту.
+            const scenarioOrder=new Map();
+            p1.items.forEach(task=>{
+                const id=task.scenario?.groupId;
+                if(id && !scenarioOrder.has(id))scenarioOrder.set(id,scenarioOrder.size);
+            });
+            const rank=task=>task.scenario?.groupId?1:task.num<=5?0:2;
+            const tasks=[...p1.items,...p2.items,...p3.items].sort((a,b)=>
+                rank(a)-rank(b) ||
+                (rank(a)===1 ? scenarioOrder.get(a.scenario.groupId)-scenarioOrder.get(b.scenario.groupId) : 0) ||
+                a.num-b.num);
             const taskNumbers=tasks.map(t=>t.num);
             const complete=batch[i]?.mode!=='manual' && taskNumbers.length===25&&new Set(taskNumbers).size===25
                   &&Array.from({length:25},(_,k)=>k+1).every(n=>taskNumbers.includes(n));
@@ -6835,8 +6849,9 @@ box.append(save);document.getElementById('res-box').style.display = 'block';
             const heading='<header class="oge-exam-header"><span>Математика ОГЭ</span><strong>'+headingLabel+'</strong></header>';
             if(!tasks.length)return;
             const units=[];
-            const unit=html=>'<div class="oge-exam-flow-unit">'+html+'</div>';
+            const unit=(html,tariff=false)=>'<div class="oge-exam-flow-unit'+(tariff?' oge-exam-tariff':'')+'">'+html+'</div>';
             let part1Done=false,part2Done=false,introDone=false;
+            const introducedScenarios=new Set();
             tasks.forEach(task=>{
                 let prefix='';
                 if(task.num<=19&&!part1Done){
@@ -6848,11 +6863,16 @@ box.append(save);document.getElementById('res-box').style.display = 'block';
                     prefix='<div class="oge-exam-part2">Часть 2</div>';
                     part2Done=true;
                 }
-                if(task.num<=5 && p1.common && !introDone){
-                    const label='<div class="oge-exam-intro-label">'
-                        +(p1IsFull?'Прочитайте внимательно текст и выполните задания 1–5.':'Прочитайте текст и выполните выбранные задания.')+'</div>';
-                    const blocks=ogePrintIntroBlocks(p1.common);
-                    if(sharedDiagram)blocks.unshift(sharedDiagram);
+                const scenarioId=task.scenario?.groupId;
+                const tariff=!complete && typeof scenarioId==='string' && scenarioId.startsWith('tariff:');
+                const common=scenarioId ? task.common : (!introDone ? p1.common : '');
+                if(task.num<=5 && common && (scenarioId ? !introducedScenarios.has(scenarioId) : !introDone)){
+                    const setHeading=scenarioId && scenarioOrder.size>1
+                        ? '<div class="oge-exam-intro-label">Комплект '+(scenarioOrder.get(scenarioId)+1)+'. '+ogeKeyEscape(task.scenario.themeTitle || '')+'</div>' : '';
+                    const label=setHeading+'<div class="oge-exam-intro-label">'
+                        +((scenarioId || p1IsFull)?'Прочитайте внимательно текст и выполните задания 1–5.':'Прочитайте текст и выполните выбранные задания.')+'</div>';
+                    const blocks=ogePrintIntroBlocks(common);
+                    if(sharedDiagram && (complete || !scenarioId))blocks.unshift(sharedDiagram);
                     if(!blocks.length)blocks.push('');
                     if(complete) {
                         // В ПОЛНОМ варианте общее условие и крупный план — один
@@ -6875,13 +6895,14 @@ box.append(save);document.getElementById('res-box').style.display = 'block';
                     } else {
                         blocks.forEach((block,index)=>{
                             const intro='<div class="oge-exam-intro">'+(index===0?label:'')+block+'</div>';
-                            units.push(unit(prefix+intro));
+                            units.push(unit(prefix+intro,tariff));
                             prefix='';
                         });
                     }
+                    if(scenarioId)introducedScenarios.add(scenarioId);
                     introDone=true;
                 }
-                units.push(unit(prefix+task.html));
+                units.push(unit(prefix+task.html,tariff));
             });
             const firstColumn='<div class="oge-exam-column"><div class="oge-exam-column-content">'+units.join('')+'</div></div>';
             const secondColumn='<div class="oge-exam-column"><div class="oge-exam-column-content"></div></div>';
@@ -7822,6 +7843,12 @@ html,body{margin:0;padding:0;color:#111;background:#fff;font-family:"Times New R
 .oge-exam-task[data-exam-task="4"] .oge-exam-diagram :is(img,svg),
 .oge-exam-task[data-exam-task="5"] .oge-exam-diagram :is(img,svg){width:100%;max-height:28mm;object-fit:contain;}
 .oge-exam-task:has(.oge-exam-diagram)::after{content:"";display:block;clear:both;}
+/* Подборки «Тарифы»: читаемые деления и подписи графика, без изменения пропорций. */
+.oge-exam-tariff .oge-exam-diagram,
+.oge-exam-tariff .oge-print-scenario-plan{float:none!important;display:block!important;width:min(100%,100mm)!important;max-width:100%!important;margin:2mm auto!important;}
+.oge-exam-tariff .oge-exam-diagram :is(img,svg),
+.oge-exam-tariff .oge-print-scenario-plan :is(img,svg),
+.oge-exam-tariff img.practice-tariff-plot{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;margin:0 auto!important;object-fit:contain!important;}
 /* ТОЛЬКО полный вариант 1–25: собственный рисунок печи у №5
    стоит слева в начале условия; текст обтекает его справа и ниже.
    Не влияет на подборки, другие рисунки или интерактивный режим. */
@@ -8176,7 +8203,9 @@ ${window.SCRIPT_END}
                 const answer = alternatives.length
                     ? [...new Set(alternatives)].join(' или ')
                     : String(task.answer ?? '').trim();
+                const scenario=task.__ogeScenarioMeta;
                 result.push({num, key:num + '#' + position,
+                    ...(scenario?.groupId ? {scenarioSet:Number(scenario.setNumber)||1} : {}),
                     answer:answer || (secondPart ? 'Проверка учителем' : '—')});
             });
         });
@@ -8210,7 +8239,10 @@ ${window.SCRIPT_END}
         variants.forEach(v => v.tasks.forEach(task => {
             if (!used.has(task.key)) {used.add(task.key); keys.push(task);}
         }));
-        keys.sort((a,b) => a.num - b.num || Number(a.key.split('#')[1]) - Number(b.key.split('#')[1]));
+        const keyRank=task=>task.scenarioSet?1:task.num<=5?0:2;
+        keys.sort((a,b) => keyRank(a)-keyRank(b) ||
+            (keyRank(a)===1 ? a.scenarioSet-b.scenarioSet : 0) ||
+            a.num-b.num || Number(a.key.split('#')[1]) - Number(b.key.split('#')[1]));
         const taskKeys = keys.map(t => t.key);
         const answerMaps = variants.map(v => new Map(v.tasks.map(t => [t.key, t.answer])));
         // При большом количестве вариантов не сжимаем все ответы до нечитаемой ширины.
