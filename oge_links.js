@@ -65,9 +65,43 @@ async function replay(token){
  const html=await blob.text();
  document.open();document.write(html);document.close();
 }
+// Do not display the teacher's access menu during a student's link recovery.
+function studentStatus(message){
+ document.documentElement.classList.add('oge-student-opening');
+ let status=$('oge-student-status');
+ if(!status){
+  status=document.createElement('div');status.id='oge-student-status';status.setAttribute('role','status');
+  status.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#061827;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font:600 19px/1.5 Arial,sans-serif';
+  document.body.appendChild(status);
+ }
+ status.textContent=message;
+}
+let studentJob=false, lastStudentToken='';
+async function openStudent(){
+ const token=location.hash.slice(9);
+ if(!location.hash.startsWith('#student=')||studentJob||token===lastStudentToken)return;
+ studentJob=true;lastStudentToken=token;
+ studentStatus('Открываем задания…');
+ try{
+  await whenReady();
+  await replay(token);
+ }catch(e){
+  console.error('Ученическая ссылка:',e);
+  const reason=typeof e?.message==='string'?e.message:'';
+  const understandable=/^(Срок ссылки|Не удалось восстановить|Некорректная ссылка|Проверьте ссылку|Настройки изменились|Не загрузились все задания|Не удалось открыть задания)/.test(reason);
+  studentStatus(understandable?reason:'Не удалось загрузить вариант. Обновите страницу или попросите учителя прислать файл.');
+  studentJob=false;
+ }
+}
+function initialStudent(){
+ // Give all synchronous DOMContentLoaded initializers time to finish.
+ if(location.hash.startsWith('#student='))setTimeout(openStudent,0);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialStudent,{once:true});
+else initialStudent();
+window.addEventListener('hashchange',openStudent);
 window.addEventListener('load',async()=>{
- try{await whenReady();defaults=controls().map(read);
- if(location.hash.startsWith('#student='))await replay(location.hash.slice(9));
- }catch(e){if(location.hash.startsWith('#student='))$('passwordGate').textContent=e.message;else console.error(e)}
+ if(location.hash.startsWith('#student=')){if(!studentJob)openStudent();return;}
+ try{await whenReady();defaults=controls().map(read)}catch(e){console.error(e)}
 });
 })();
