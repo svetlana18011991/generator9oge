@@ -62,8 +62,27 @@
   function paginatePlain(doc, main = doc.querySelector('main.print-page')) {
     const header = main ? main.querySelector('header.print-header') : doc.querySelector('h2');
     const footer = doc.querySelector('#print-footer-fixed');
-    const all = main ? [...main.querySelectorAll('h3, .task-print-block')].filter(el=>el.matches('.task-print-block')||!el.closest('.task-print-block')) :
-      [...doc.body.children].filter(el => !['SCRIPT', 'STYLE', 'LINK'].includes(el.tagName));
+    const all = [];
+    // The selection includes common conditions, tables and Part 2, not just ordinary tasks.
+    // Keep each complete task/condition intact and traverse group wrappers in source order.
+    function collect(node) {
+      if (node.nodeType === 3) {
+        if (node.textContent.trim()) { const p=doc.createElement('p'); p.textContent=node.textContent; all.push(p); }
+        return;
+      }
+      if (node.nodeType !== 1 || node === header) return;
+      if (node.matches('style')) { doc.head.appendChild(node); return; }
+      if (node.matches('script,link')) return;
+      if (node.matches('h3,h4,.task-print-block,.task20-part2-item,.oge-practice-common,.oge-practice-sticky')) {
+        all.push(node); return;
+      }
+      if (node.querySelector('h3,h4,.task-print-block,.task20-part2-item,.oge-practice-common,.oge-practice-sticky')) {
+        [...node.childNodes].forEach(collect); return;
+      }
+      if (node.textContent.trim() || node.matches('img,svg,table') || node.querySelector('img,svg,table')) all.push(node);
+    }
+    if (main) [...main.childNodes].forEach(collect);
+    else all.push(...[...doc.body.children].filter(el => !['SCRIPT', 'STYLE', 'LINK'].includes(el.tagName)));
     const holder = doc.createElement('div');
     holder.style.cssText = 'margin:0;padding:0;width:210mm;background:#fff;';
     if (main) main.replaceWith(holder);
@@ -73,10 +92,15 @@
       page = doc.createElement('section'); page.className = 'ege-direct-pdf-sheet';
       page.style.cssText = 'position:relative;width:210mm;height:297mm;padding:12mm 12mm 16mm;box-sizing:border-box;background:white;overflow:hidden;';
       content = doc.createElement('div');
-      content.style.cssText = 'height:269mm;overflow:hidden;box-sizing:border-box;display:flow-root;';
+      if (main) content.className = 'print-page';
+      content.style.cssText = 'height:269mm;overflow:hidden;box-sizing:border-box;display:flow-root;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;box-shadow:none!important;';
       page.appendChild(content);
-      if (footer) {
-        const ownFooter = footer.cloneNode(true); ownFooter.removeAttribute('id');
+      if (footer || main) {
+        const ownFooter = footer ? footer.cloneNode(true) : doc.createElement('div');
+        ownFooter.removeAttribute('id');
+        if (!footer) {
+          const brand=doc.createElement('a');brand.href='https://shkatulka.sistema-math.ru/';brand.textContent='Шкатулка математических интерактивов';brand.style.cssText='color:inherit;text-decoration:none';ownFooter.appendChild(brand);
+        }
         ownFooter.style.cssText = 'position:absolute;bottom:5mm;left:12mm;right:12mm;text-align:center;font:12px serif;color:#777;';
         page.appendChild(ownFooter);
       }
@@ -87,7 +111,7 @@
     const units = [];
     let pending = [];
     for (const el of all.filter(el => el !== header)) {
-      if (el.matches('h3')) { pending.push(el); continue; }
+      if (el.matches('h3,h4')) { pending.push(el); continue; }
       const unit = doc.createElement('div');
       pending.forEach(node => unit.appendChild(node)); pending = [];
       unit.appendChild(el); units.push(unit);
@@ -96,6 +120,9 @@
     for (let i = 0; i < units.length; i++) {
       const elem = units[i];
       const clone = elem;
+      // Each selection starts on a new sheet, including when a later variant is selected in preview.
+      if (clone.querySelector('[data-oge-selection-start]') && content.children.length &&
+          !(content.children.length === 1 && content.firstElementChild === header)) newPage(false);
       content.appendChild(clone);
       if (content.scrollHeight > content.clientHeight + 3 && content.children.length > 1 && !(content.children.length===2 && content.firstElementChild===header)) {
         clone.remove(); newPage(false); content.appendChild(clone);
@@ -406,5 +433,30 @@
     } finally {
       if(frame) frame.remove();
     }
+  }
+
+  // Use the existing EGE-style horizontal task-row template for manual OGE selections.
+  // Full 1–25 variants still use the original two-column exam export.
+  if (!location.hash.startsWith('#student=') && typeof window.downloadPrintPDF === 'function' &&
+      typeof window.ogeDownloadManualPrintLikeEGE === 'function') {
+    const originalPrintPDF = window.downloadPrintPDF;
+    window.downloadPrintPDF = function(mode) {
+      const entries = Array.isArray(window.ogeVariantBatch) ? window.ogeVariantBatch : [];
+      const manual = (entries[0]?.mode || window.ogeGenerationMode) === 'manual';
+      if (!manual || (mode !== 'with' && mode !== 'without')) return originalPrintPDF.apply(this, arguments);
+      const saved = currentPrintHTML;
+      try {
+        if (entries.length) {
+          if (entries.some(entry => !entry.printHTML)) throw new Error('В одной из подборок отсутствуют задания.');
+          currentPrintHTML = entries.map((entry,i) => (entries.length > 1
+            ? '<h3 data-oge-selection-start>Вариант №' + (i+1) + '</h3>' : '') + entry.printHTML).join('');
+        }
+        // The helper builds the HTML synchronously before starting asynchronous PDF export.
+        return window.ogeDownloadManualPrintLikeEGE(mode === 'with');
+      } catch(error) {
+        console.error('Печать подборки ОГЭ', error);
+        alert('Не удалось подготовить PDF: '+error.message);
+      } finally {currentPrintHTML = saved;}
+    };
   }
 })();
