@@ -33,8 +33,26 @@ window.ogeLink=async()=>{
  if(bytes.length>8000)throw Error('Слишком большая выборка. Скачайте интерактивный файл.');
  const url=new URL('v.html',location.href);
  url.hash=(window.ogeVersion||'preview')+'.'+btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
- $('oge-url').value=url.href;$('oge-linkbox').showModal();$('oge-url').select();
- try{await navigator.clipboard.writeText(url.href);$('oge-note').textContent='Ссылка скопирована · 21 день'}catch{}
+ const box=$('oge-linkbox'), field=$('oge-url');
+ field.value=url.href;
+ $('oge-note').textContent='Ссылка на этот интерактивный вариант · 21 день';
+ let actions=$('oge-link-actions');
+ if(!actions){
+  actions=document.createElement('div');actions.id='oge-link-actions';
+  actions.style.cssText='display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px';
+  const copy=document.createElement('button');copy.type='button';copy.className='btn-dl btn-html';copy.textContent='Скопировать ссылку';
+  const open=document.createElement('a');open.id='oge-link-open';open.target='_blank';open.rel='noopener noreferrer';open.textContent='Проверить в новой вкладке';open.style.cssText='color:inherit;text-decoration:underline;font-weight:600';
+  const close=document.createElement('button');close.type='button';close.className='btn-dl btn-pdf';close.textContent='Закрыть';close.onclick=()=>box.close();
+  const status=document.createElement('div');status.id='oge-link-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.style.cssText='font-size:13px;margin-top:10px';
+  copy.onclick=async()=>{
+   try{await navigator.clipboard.writeText(field.value);status.textContent='Ссылка скопирована.'}
+   catch{field.focus();field.select();let ok=false;try{ok=document.execCommand('copy')}catch{} status.textContent=ok?'Ссылка скопирована.':'Выделите ссылку и нажмите Ctrl+C.'}
+  };
+  actions.append(copy,open,close);box.querySelector('p')?.remove();box.append(actions,status);
+ }
+ $('oge-link-open').href=url.href;$('oge-link-status').textContent='Отправьте ссылку ученику или откройте её для проверки.';
+ if(!box.open)box.showModal();
+ field.select();
  }catch(e){alert(e.message)}
 };
 async function replay(token){
